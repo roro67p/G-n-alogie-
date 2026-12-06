@@ -1,4 +1,4 @@
-<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Racines &amp; Héritage</title><meta name="racines-version" content="135"><style>
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Racines &amp; Héritage</title><meta name="racines-version" content="136"><style>
 *{box-sizing:border-box}body{margin:0;background:#f4f6fa;color:#17283e;font:15px system-ui}aside{background:#10243e;color:white;padding:25px;position:fixed;width:235px;height:100vh;overflow:auto}aside h2{color:#e6c58a;font-family:Georgia}aside button{display:block;width:100%;text-align:left;background:transparent;color:#dce6f5;margin:5px 0}main{margin-left:235px;padding:32px;max-width:1600px}button,input,select,textarea{font:inherit;border:1px solid #d5dce5;border-radius:8px;padding:10px}button{cursor:pointer;background:#193b60;color:white;border:0}button:hover{filter:brightness(1.15)}input,select,textarea{background:white;color:#17283e;max-width:100%}h1{font-family:Georgia;font-size:34px;margin:0 0 8px}h2{font-size:20px}.muted{color:#65758a}.cards{display:flex;flex-wrap:wrap;gap:16px;margin:24px 0}.card,article{background:white;border:1px solid #e1e6ee;border-radius:14px;padding:20px;margin-bottom:12px}.card{flex:1;min-width:145px}.num{font-size:32px;font-weight:bold;color:#193b60}.toolbar{display:flex;gap:8px;flex-wrap:wrap;margin:15px 0}.tree{overflow:auto;background:white;border-radius:14px;padding:24px;min-height:300px}.node{display:flex;flex-direction:column;align-items:center;min-width:150px}.parents{display:flex;gap:18px;align-items:flex-end;justify-content:center;position:relative;padding-bottom:24px}.parents:after{content:'';position:absolute;bottom:0;height:24px;border-left:1px solid #9aacc0;left:50%}.person{background:#edf3fa;color:#193b60;border:1px solid #aebfd2;min-width:140px;max-width:210px;text-align:center}.person.f{background:#f8edf1;border-color:#d6b7c5}.line{display:flex;align-items:center;justify-content:space-between;gap:10px;border-bottom:1px solid #e4e9ef;padding:10px 0}.line button{flex-shrink:0}dialog{border:0;border-radius:16px;width:min(560px,95vw);padding:24px;box-shadow:0 10px 70px #0005}dialog::backdrop{background:#10243e99}label{display:block;margin:10px 0}label input,label select,label textarea{display:block;width:100%}small{display:block}.tag{color:#82622c} @media(max-width:700px){aside{position:static;width:auto;height:auto;padding:12px;display:flex;flex-wrap:wrap;gap:5px}aside h2{width:100%;margin:5px}aside button{width:auto;font-size:12px;margin:0}main{margin:0;padding:16px}h1{font-size:28px}}
 .tree{padding:12px;max-height:70vh;min-height:360px;background:#fff;overscroll-behavior:contain}.treeStage{position:relative;margin:auto}.treeCanvas{position:absolute;transform-origin:top left}.ancestor{position:absolute;width:198px;height:96px;text-align:center}.ancestor .person{width:198px;max-width:none;height:70px;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:5px 8px;border-radius:8px;border-left:4px solid #4779ad;box-shadow:0 2px 5px #17283e12}.ancestor .person.f{border-left-color:#b56d8a}.ancestor .person span{font-size:13px;font-weight:650;line-height:1.15;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.ancestor .person small{font-size:11px;margin-top:5px}.branch{background:#fff;color:#193b60;border:1px solid #aebfd2;font-size:11px;padding:3px 9px;margin-top:3px;height:23px;border-radius:12px}.treeCanvas svg{z-index:0}.ancestor{z-index:1}.tree{height:68vh;cursor:grab;user-select:none;touch-action:none;position:relative;background-image:radial-gradient(#dce4ef 1px,transparent 1px);background-size:20px 20px}.tree.dragging,.tree.dragging *{cursor:grabbing!important}.treeStage{margin:0 auto}.treeCanvas{left:0;top:0}.kinHead{display:flex;justify-content:space-between;align-items:flex-start}.kinHead h2{margin:5px 0}.kinGroup{border-top:1px solid #e1e6ee;padding:10px 0}.kinGroup h3{margin:4px 0 10px;font-size:15px}.kinGroup h3 small{display:inline;color:#65758a}.kinPerson{display:block;width:100%;text-align:left;background:#edf3fa;color:#193b60;margin:5px 0}.kinPerson small{margin-top:4px}dialog{max-height:88vh;overflow:auto}.sibstrip{position:absolute;left:205px;top:0;display:flex;gap:6px}.sibstrip button{width:144px;height:70px;background:#eef2f6;color:#243b53;border:1px dashed #91a4ba;font-size:12px;overflow:hidden}.ancestor .branch{padding:3px 6px}.treeCanvas{overflow:visible}body{background:#eef2f6;font-family:Inter,system-ui,sans-serif}aside{width:250px;background:#132b38;padding:24px 16px}aside h2{font-size:25px;line-height:1.15;color:#f0d7a1;margin:8px 8px 14px}aside small{margin:0 8px 25px;color:#a6bbc5;letter-spacing:1px;font-size:10px}aside button{border-radius:8px;padding:11px 14px}main{margin-left:250px;padding:36px 40px;max-width:none}h1{font-size:38px;color:#132b38}article,.card{border-radius:16px;box-shadow:0 3px 15px #132b3808}button{background:#23576a} .num{color:#23576a}.tree{border:1px solid #d5dfe6;height:72vh}.branchgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.pathstep{border-left:2px solid #a6bbc5;padding:8px 18px}.pathstep small{margin-bottom:5px;color:#65758a}.auditpair{border:1px solid #d5dfe6;border-radius:10px;padding:8px;margin:12px 0}summary{cursor:pointer;padding:12px 0} @media(max-width:700px){aside{width:auto}main{margin:0;padding:16px}.branchgrid{grid-template-columns:1fr}}.impScroll{overflow:auto;max-height:72vh;padding:18px;background:#f1f5f9;border-radius:12px}.impColumns{display:flex;gap:24px;align-items:flex-end;justify-content: safe center;min-width:max-content}.impColumn{width:230px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:4px}.impNode{box-sizing:border-box;width:100%;padding:12px;border:1px solid #94a3b8;border-radius:10px;background:white;color:#24364a;display:grid;gap:5px}.impTarget{background:#fff0d6;border:3px solid #ea850c}.impLink{color:#64748b;font-size:22px;line-height:20px}.trail-person .person{height:88px}.trail-person .person .trail-role{font-weight:700;margin-top:3px;color:#24364b}.trail-person .person strong{font-size:11px}.trail-person .person small{margin-top:2px}.trail-person{height:110px}.common-tree{outline:2px solid #d97706;outline-offset:1px}.common-tree strong{display:block;font-size:10px}.common-flash{animation:commonFlash .45s alternate 4}@keyframes commonFlash{to{box-shadow:0 0 0 7px #f59e0b,0 0 22px #f59e0b;background:#fde68a!important}}@media(prefers-reduced-motion:reduce){.common-tree{outline:2px solid #d97706;outline-offset:1px}.common-tree strong{display:block;font-size:10px}.common-flash{animation:none;outline:5px solid #f59e0b}}#storyPanel{position:fixed;right:18px;bottom:18px;width:min(560px,calc(100vw - 36px));max-height:75vh;overflow:auto;z-index:1000;background:white;border:2px solid #d97706;border-radius:16px;padding:20px;box-shadow:0 12px 40px #17283e44;font-size:15px;line-height:1.55}#storyPanel h2{margin:4px 0}#storyPanel h4{margin:4px 0}.storyBranches{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px}.storyBranches>div{background:#eff6ff;padding:12px;border-radius:10px}.storyBranches>div+div{background:#fff7ed}.storyUnion{background:#fff0cf;padding:12px;border-radius:10px}  .simpleAncestor{text-align:center;background:#fff0cf;border-radius:12px;padding:12px;margin:12px 0 4px}.simpleAncestor small{display:block;color:#785b20}.simpleBranch{text-align:center;line-height:1.35}.simpleArrow{font-size:13px;margin:8px 0;color:#2563eb}.simpleBranch.orange .simpleArrow{color:#b45309}.simpleHeart{text-align:center;color:#c24165;font-size:26px;line-height:1.2}.storyUnion{text-align:center;margin:4px 0} .storySteps{margin-top:12px;font-size:13px;text-align:center}.storySteps summary{cursor:pointer;font-weight:600;text-decoration:underline;text-underline-offset:3px}.storySteps[open]{border-top:1px solid currentColor;padding-top:8px}.storyWhy{padding:10px 12px;border-radius:10px;background:#fef3c7;color:#78350f}#storyPanel .kinHead{position:sticky;top:0;background:white;z-index:2} 
 .mobileMenu{display:none}.treeFull{display:none}
@@ -564,7 +564,7 @@ body.home65-active #more48 .home65-other-search{display:none!important}
 #dlg:has(.k67facts) .kinPerson{display:block;text-align:left;width:100%;background:#fff!important;color:#23405e!important;border:1px solid #e1e8f0!important;border-radius:10px!important;padding:10px 12px!important;margin:5px 0;box-shadow:none!important}
 #dlg:has(.k67facts) .kinPerson b{display:block;font-size:15px}#dlg:has(.k67facts) .kinPerson small{display:block;font-size:12px;color:#61758a;margin-top:3px}
 @media(max-width:600px){#people .p67row{grid-template-columns:1fr;padding:12px}#people .p67actions{padding-left:52px}#people .p67actions button{flex:1;padding:8px!important}#dlg .k67actions button{flex:1 1 auto}#dlg:has(.k67facts) .kinHead h2{font-size:21px}}
-</style><dialog id="personal68"><h2>Mon espace personnel</h2><p id="personalStatus68">Mode consultation actif.</p><p>Verrou local de l’interface : les données restent dans ce navigateur. Ce n’est pas un compte administrateur en ligne. Face ID ou le code de l’appareil peut être demandé par iOS.</p><button id="personalUnlock68" onclick="unlock68()">Configurer Face ID</button><button id="personalLock68" hidden onclick="state68(false)">Verrouiller</button><section id="admin69" hidden><div class="admin69stats"><div><small>Personnes</small><strong id="adminCount69"></strong></div><div><small>Familles</small><strong id="adminFamilies69"></strong></div></div><nav class="admin69nav" aria-label="Administration"><button onclick="adminTab69('people')">Personnes</button><button onclick="adminTab69('families')">Familles</button><button onclick="adminTab69('data')">Données et sauvegardes</button><button onclick="adminTab69('quality')">Contrôle qualité</button><button onclick="adminTab69('settings')">Réglages</button></nav><div id="adminBody69"></div></section> <button onclick="this.closest('dialog').close()">Fermer</button></dialog><style>
+</style><dialog id="personal68"><h2>Mon espace personnel</h2><p id="personalStatus68">Mode consultation actif.</p><p>Verrou local de l’interface : les données restent dans ce navigateur. Ce n’est pas un compte administrateur en ligne. Face ID ou le code de l’appareil peut être demandé par iOS.</p><button id="personalUnlock68" onclick="unlock68()">Configurer Face ID</button><button id="personalLock68" hidden onclick="state68(false)">Verrouiller</button><section id="admin69" hidden><div class="admin69stats"><div><small>Personnes</small><strong id="adminCount69"></strong></div><div><small>Familles</small><strong id="adminFamilies69"></strong></div></div><nav class="admin69nav" aria-label="Administration"><button onclick="adminTab69('people')">Personnes</button><button onclick="adminTab69('families')">Familles</button><button onclick="adminTab69('data')">Données et sauvegardes</button><button onclick="adminTab69('quality')">Contrôle qualité</button><button onclick="adminTab69('history136')">Historique et corbeille</button><button onclick="adminTab69('settings')">Réglages</button></nav><div id="adminBody69"></div></section> <button onclick="this.closest('dialog').close()">Fermer</button></dialog><style>
 button[onclick^="edit("],button[onclick^="quickAdd("]{display:none!important}html:not(.edit68) button[onclick^="removePerson("]{display:none!important}
 #personal68{max-width:440px;padding:22px;border-radius:18px}#personal68 p{line-height:1.5}#personal68 button{margin:4px}#personal68 [hidden]{display:none!important}
 .filters68{padding:14px;background:white;border:1px solid #dce5ef;border-radius:14px;margin:12px 0;color:#23405e}.filters68 summary{cursor:pointer;font-weight:700}.filterGrid68{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:12px 0}.filterGrid68 label{min-width:0;font-size:13px}.filterGrid68 select{width:100%;min-width:0;font-size:16px}.filters68 button{font-size:13px}
@@ -1130,4 +1130,99 @@ dialog button:disabled{opacity:.55;cursor:not-allowed}
 @media(hover:hover){#main :is(.toolbar,.familyNav,.p67actions) button:not(:disabled):hover{filter:brightness(.97)}}
 @media(max-width:800px){dialog{scrollbar-gutter:auto;border-radius:14px}#main :is(.toolbar,.p67actions) button{touch-action:manipulation}}
 @media(prefers-reduced-motion:reduce){#main button{transition:none!important}}
-</style></body></html>
+</style><style id="history136css">
+#personal68 .h136hero{background:#24558b;color:white;padding:16px;border-radius:14px;margin:12px 0}
+#personal68 .h136hero h3{color:white!important;margin:0 0 6px}
+#personal68 .h136hero p{margin:0;color:#e5effb}
+#personal68 .h136tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:12px 0}
+#personal68 .h136tabs button{min-height:44px;background:#edf3fa;color:#24558b;border:1px solid #d5e0ed}
+#personal68 .h136tabs button[aria-pressed=true]{background:#24558b;color:white}
+#personal68 .h136card{border:1px solid #dce5ef;background:#fff;border-radius:12px;padding:12px;margin:10px 0;overflow-wrap:anywhere}
+#personal68 .h136card header{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px;color:#24558b}
+#personal68 .h136card small{color:#526985}
+#personal68 .h136values{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:8px 0}
+#personal68 .h136values>div{background:#f0f4f9;border-radius:8px;padding:8px;white-space:pre-wrap;min-width:0}
+#personal68 .h136card button{min-height:44px;margin:4px 0;white-space:normal}
+#personal68 .h136search{width:100%;font-size:16px;box-sizing:border-box}
+@media(max-width:420px){#personal68 .h136values{grid-template-columns:1fr}}
+</style><script id="history136">
+(function(){
+ const copy=x=>JSON.parse(JSON.stringify(x));
+ const equal=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
+ const fields={name:'Nom',given:'Prénoms',surname:'Nom de famille',birth:'Naissance',death:'Décès',place:'Lieu de naissance',deathplace:'Lieu de décès',sex:'Sexe',dead:'Décès renseigné',job:'Profession',sourceNotes:'Notes et sources'};
+ const entries=x=>Array.isArray(x.history136)?x.history136:[];
+ function diff(before,after){
+  const events=[],old=new Map(before.p.map(p=>[p.id,p])),now=new Map(after.p.map(p=>[p.id,p])),oldF=new Map(before.f.map(f=>[f.id,f])),newF=new Map(after.f.map(f=>[f.id,f]));
+  const add=e=>events.push({...e,key:crypto.randomUUID(),time:new Date().toISOString()});
+  for(const [id,p] of old){
+   const q=now.get(id);
+   if(!q){add({kind:'delete',id,name:p.name,person:copy(p),families:before.f.filter(f=>f.parents.includes(id)||f.children.includes(id)).map(f=>({before:copy(f),after:newF.has(f.id)?copy(newF.get(f.id)):null}))});continue}
+   for(const field of Object.keys(fields))if(!equal(p[field],q[field]))add({kind:'field',id,name:q.name,field,before:p[field]??null,after:q[field]??null,hadBefore:Object.prototype.hasOwnProperty.call(p,field)});
+  }
+  for(const [id,p] of now)if(!old.has(id))add({kind:'add',id,name:p.name});
+  const changed=[...new Set([...oldF.keys(),...newF.keys()])].filter(id=>!equal(oldF.get(id),newF.get(id)));
+  if(changed.length)add({kind:'links',name:'Liens familiaux',count:changed.length});
+  return events;
+ }
+ const oldSave=save;
+ save=function(){
+  if(!unlocked68)return oldSave();
+  let before;
+  try{before=JSON.parse(localStorage.getItem('racines-v1')||backup111Baseline)}catch(e){return oldSave()}
+  const prior=db.history136,events=diff(before,db);
+  if(events.length){
+   const all=[...entries(before),...events],keep=all.filter(e=>e.kind!=='delete').slice(-200),deleted=all.filter(e=>e.kind==='delete'&&!db.p.some(p=>p.id===e.id));
+   db.history136=[...keep,...deleted.filter((e,i)=>deleted.findLastIndex(x=>x.id===e.id)===i)].sort((a,b)=>a.time.localeCompare(b.time));
+  }
+  const ok=oldSave();
+  if(!ok){if(prior===undefined)delete db.history136;else db.history136=prior}
+  return ok;
+ };
+ let tab='history',query='',limit=40;
+ const textValue=v=>v===null||v===undefined||v===''?'Non renseigné':v===true?'Oui':v===false?'Non':String(v);
+ function restoreEvent(key){
+  if(!unlocked68)return;
+  const e=entries(db).find(x=>x.key===key);if(!e)return;
+  const next=copy(db),p=next.p.find(p=>p.id===e.id);
+  if(e.kind==='field'){
+   if(!p||!Object.prototype.hasOwnProperty.call(fields,e.field)||!equal(p[e.field]??null,e.after??null)){alert('Cette information a changé depuis. Restauration annulée pour ne pas écraser une modification plus récente.');return}
+   if(!confirm('Restaurer '+fields[e.field]+' : '+textValue(e.before)+' ?'))return;
+   if(e.hadBefore)p[e.field]=e.before;else delete p[e.field];
+  }else if(e.kind==='delete'){
+   if(p||!e.person||e.person.id!==e.id)return;
+   const ids=new Set(next.p.map(p=>p.id));ids.add(e.id);
+   for(const f of e.families||[]){
+    const current=next.f.find(x=>x.id===f.before.id)||null;
+    if(!equal(current,f.after)||[...f.before.parents,...f.before.children].some(id=>!ids.has(id))){alert('Les liens de cette personne ont changé ou un proche est absent. Restauration annulée pour protéger les filiations.');return}
+   }
+   if(!confirm('Restaurer '+e.name+' et ses liens familiaux enregistrés ?'))return;
+   next.p.push(copy(e.person));
+   for(const f of e.families||[]){const i=next.f.findIndex(x=>x.id===f.before.id);if(i<0)next.f.push(copy(f.before));else next.f[i]=copy(f.before)}
+  }else return;
+  try{validate57(next)}catch(err){alert('Restauration impossible : '+err.message);return}
+  const previous=db;db=next;lookup86=undefined;
+  if(!save()){db=previous;lookup86=undefined;return}
+  render();adminRender69();
+ }
+ function page(){
+  if(!unlocked68)return;
+  const host=document.getElementById('adminBody69'),all=entries(db),trash=all.filter(e=>e.kind==='delete'&&!get(e.id));
+  const rows=(tab==='trash'?trash:all).slice().reverse().filter(e=>String(e.name||'').toLocaleLowerCase('fr').includes(query.toLocaleLowerCase('fr')));
+  host.innerHTML='<div class="h136hero"><h3>Historique et corbeille</h3><p>Protégez votre travail et retrouvez vos anciennes informations.</p></div><div class="h136tabs"><button data-tab="history" aria-pressed="'+(tab==='history')+'">Activités · '+all.length+'</button><button data-tab="trash" aria-pressed="'+(tab==='trash')+'">Corbeille · '+trash.length+'</button></div><label>Rechercher une personne<input class="h136search" type="search" placeholder="Nom ou prénom"></label><p class="muted">Historique à partir de la V136. Les 200 dernières activités hors corbeille sont conservées. Les suppressions restent dans la corbeille jusqu’à restauration. Les sauvegardes complètes restent indispensables.</p><div class="h136list"></div>';
+  function draw(){
+   const list=host.querySelector('.h136list');
+   const filtered=(tab==='trash'?trash:all).slice().reverse().filter(e=>String(e.name||'').toLocaleLowerCase('fr').includes(query.toLocaleLowerCase('fr')));
+   list.innerHTML=filtered.slice(0,limit).map(e=>{
+    const kind={field:'Modification',delete:'Suppression',add:'Ajout',links:'Liens familiaux'}[e.kind]||'Activité';
+    const p=get(e.id),can=e.kind==='field'&&p&&Object.prototype.hasOwnProperty.call(fields,e.field)&&equal(p[e.field]??null,e.after??null)||e.kind==='delete'&&!p;
+    return '<article class="h136card"><header><b>'+esc(kind)+' · '+esc(e.name||'')+'</b><small>'+esc(new Date(e.time).toLocaleString('fr-FR'))+'</small></header>'+(e.kind==='field'?'<p><b>'+esc(fields[e.field]||e.field)+'</b></p><div class="h136values"><div><small>Avant</small><br>'+esc(textValue(e.before))+'</div><div><small>Après</small><br>'+esc(textValue(e.after))+'</div></div>':e.kind==='delete'?'<p>'+esc((e.families||[]).length)+' famille(s) enregistrée(s)</p>':e.kind==='links'?'<p>'+esc(e.count)+' famille(s) modifiée(s)</p>':'')+(can?'<button data-restore="'+esc(e.key)+'">'+(e.kind==='delete'?'Restaurer la personne':'Restaurer cette valeur')+'</button>':'')+'</article>';
+   }).join('')||'<p>Aucune activité dans cette catégorie.</p>';
+   list.querySelectorAll('[data-restore]').forEach(b=>b.onclick=()=>restoreEvent(b.dataset.restore));
+   if(filtered.length>limit){const b=document.createElement('button');b.textContent='Afficher plus';b.onclick=()=>{limit+=40;draw()};list.append(b)}
+  }
+  host.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{tab=b.dataset.tab;limit=40;page()});
+  const input=host.querySelector('input');input.value=query;input.oninput=()=>{query=input.value;limit=40;draw()};draw();
+ }
+ const oldAdmin=adminRender69;adminRender69=function(){if(unlocked68&&adminSection69==='history136'){document.getElementById('adminCount69').textContent=db.p.length;document.getElementById('adminFamilies69').textContent=db.f.length;page();return}return oldAdmin()};
+})();
+</script></body></html>
