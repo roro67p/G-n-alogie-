@@ -1,4 +1,4 @@
-<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Racines &amp; Héritage</title><meta name="racines-version" content="221"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; connect-src 'self' https://fyotpwtgmwdjptrssqcl.supabase.co; object-src 'none'; base-uri 'none'; form-action 'self'; frame-src 'none'; media-src 'self' data: blob:; worker-src 'none'"><style id="racines-css">
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Racines &amp; Héritage</title><meta name="racines-version" content="222"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; connect-src 'self' https://fyotpwtgmwdjptrssqcl.supabase.co; object-src 'none'; base-uri 'none'; form-action 'self'; frame-src 'none'; media-src 'self' data: blob:; worker-src 'none'"><style id="racines-css">
 /* ── dialog211guard ── */
 dialog:not([open]){display:none!important;visibility:hidden!important}#personal68:not([open]){display:none!important;visibility:hidden!important}#personal68[open]{visibility:visible}
 /* ── bloc ── */
@@ -2183,7 +2183,7 @@ const main=document.getElementById('main');let pending=false;const observer=new 
  function show(){
   const main=document.getElementById('main');main.classList.remove('mobileCompact');main.classList.add('fan169active');
   if(!get(center))center=get(root)?.id||db.p[0]?.id;
-  main.innerHTML='<section id="fan169panel"><h2>Arbre en éventail</h2><p class="muted">Explorez vos ascendants. Maintenez le clic gauche et faites glisser pour déplacer l’arbre. Utilisez la molette pour zoomer ou cliquez sur une case pour ouvrir la fiche.</p><div class="fan169controls"><button id="fan169back">Arbre classique</button><label>Personne centrale<select id="fan169center"></select></label><label>Générations (centre compris)<select id="fan169gen"></select></label><button id="fan169minus" aria-label="Réduire le zoom">−</button><button id="fan169plus" aria-label="Agrandir le zoom">+</button><button id="fan169fit">Recentrer / zoom initial</button><button id="fan169full">Plein écran</button></div><div class="fan169legend"><span style="--swatch:#a7c9f3">Grand-père paternel</span><span style="--swatch:#9cd4b0">Grand-mère paternelle</span><span style="--swatch:#f5be80">Grand-père maternel</span><span style="--swatch:#c6afe9">Grand-mère maternelle</span><span style="--swatch:#e5e7eb">Ancêtre inconnu</span></div><p id="fan169count" role="status"></p><div class="fan169scroll"></div><p class="muted">Les couleurs suivent les quatre branches des grands-parents ; si le sexe des parents est inconnu, leur ordre peut être approximatif. Les parents sont ordonnés selon le sexe renseigné lorsque possible. Si plus de deux liens parentaux existent, seuls deux sont représentés. Les implexes occupent plusieurs cases.</p></section>';
+  main.innerHTML='<section id="fan169panel"><h2>Arbre en éventail</h2><p class="muted">Explorez vos ascendants. Maintenez le clic gauche et faites glisser pour déplacer l’arbre. Pincez avec deux doigts pour zoomer sur mobile, utilisez la molette sur ordinateur, ou cliquez sur une case pour ouvrir la fiche.</p><div class="fan169controls"><button id="fan169back">Arbre classique</button><label>Personne centrale<select id="fan169center"></select></label><label>Générations (centre compris)<select id="fan169gen"></select></label><button id="fan169minus" aria-label="Réduire le zoom">−</button><button id="fan169plus" aria-label="Agrandir le zoom">+</button><button id="fan169fit">Recentrer / zoom initial</button><button id="fan169full">Plein écran</button></div><div class="fan169legend"><span style="--swatch:#a7c9f3">Grand-père paternel</span><span style="--swatch:#9cd4b0">Grand-mère paternelle</span><span style="--swatch:#f5be80">Grand-père maternel</span><span style="--swatch:#c6afe9">Grand-mère maternelle</span><span style="--swatch:#e5e7eb">Ancêtre inconnu</span></div><p id="fan169count" role="status"></p><div class="fan169scroll"></div><p class="muted">Les couleurs suivent les quatre branches des grands-parents ; si le sexe des parents est inconnu, leur ordre peut être approximatif. Les parents sont ordonnés selon le sexe renseigné lorsque possible. Si plus de deux liens parentaux existent, seuls deux sont représentés. Les implexes occupent plusieurs cases.</p></section>';
   const p=document.getElementById('fan169panel'),q=id=>document.getElementById(id);
   p.classList.toggle('fan169full',full);q('fan169full').textContent=full?'Quitter le plein écran':'Plein écran';
   q('fan169center').innerHTML=options(center);q('fan169center').onchange=e=>{center=e.target.value;draw()};
@@ -2191,22 +2191,46 @@ const main=document.getElementById('main');let pending=false;const observer=new 
   q('fan169back').onclick=()=>{active=false;full=false;render()};q('fan169minus').onclick=()=>{scale=Math.max(.55,scale-.2);draw()};q('fan169plus').onclick=()=>{scale=Math.min(4,scale+.2);draw()};q('fan169fit').onclick=()=>{scale=1;draw()};q('fan169full').onclick=()=>{full=!full;p.classList.toggle('fan169full',full);q('fan169full').textContent=full?'Quitter le plein écran':'Plein écran'};
   const viewport=p.querySelector('.fan169scroll');
   let drag=null,skipClick=false;
+  const pointers=new Map();
+  let pinch=null;
+  const pinchDist=()=>{const [a,b]=[...pointers.values()];return Math.hypot(a.x-b.x,a.y-b.y)};
+  const pinchMid=()=>{const [a,b]=[...pointers.values()];return {x:(a.x+b.x)/2,y:(a.y+b.y)/2}};
   viewport.addEventListener('pointerdown',e=>{
+   if(e.pointerType==='mouse'&&e.button!==0)return;
+   pointers.set(e.pointerId,{x:e.clientX,y:e.clientY});
+   if(pointers.size===2){const d=pinchDist();if(d>0){pinch={d0:d,scale0:scale};drag=null;viewport.classList.add('dragging')}return}
    if(!e.isPrimary||e.button!==0)return;
    drag={id:e.pointerId,x:e.clientX,y:e.clientY,px:panX,py:panY,moved:false};skipClick=false;
   });
   viewport.addEventListener('pointermove',e=>{
+   if(!pointers.has(e.pointerId))return;
+   pointers.set(e.pointerId,{x:e.clientX,y:e.clientY});
+   if(pinch&&pointers.size===2){
+    const d=pinchDist();if(d<=0)return;
+    const svg=viewport.querySelector('svg');if(!svg)return;
+    const next=Math.max(.55,Math.min(4,pinch.scale0*d/pinch.d0));
+    if(next===scale)return;
+    const mid=pinchMid(),before=svg.getBoundingClientRect(),x=(mid.x-before.left)/before.width,y=(mid.y-before.top)/before.height;
+    scale=next;svg.setAttribute('width',String(Math.round(baseWidth(viewport)*scale)));
+    const after=svg.getBoundingClientRect();
+    panX+=mid.x-(after.left+x*after.width);panY+=mid.y-(after.top+y*after.height);place(viewport);
+    skipClick=true;e.preventDefault();return;
+   }
    if(!drag||drag.id!==e.pointerId)return;
    const dx=e.clientX-drag.x,dy=e.clientY-drag.y;
    if(!drag.moved&&Math.hypot(dx,dy)<5)return;
    if(!drag.moved){drag.moved=true;viewport.setPointerCapture(e.pointerId);viewport.classList.add('dragging')}
    panX=drag.px+dx;panY=drag.py+dy;place(viewport);e.preventDefault();
   });
-  function endDrag(e){if(!drag||drag.id!==e.pointerId)return;skipClick=drag.moved;drag=null;viewport.classList.remove('dragging')}
-  viewport.addEventListener('pointerup',endDrag);
-  viewport.addEventListener('pointercancel',endDrag);
-  viewport.addEventListener('lostpointercapture',endDrag);
-  viewport.addEventListener('pointerleave',e=>{if(drag&&!drag.moved)endDrag(e)});
+  function endPointer(e){
+   pointers.delete(e.pointerId);
+   if(pinch){if(pointers.size<2){pinch=null;viewport.classList.remove('dragging');if(pointers.size===1){const [id,pt]=[...pointers.entries()][0];drag={id,x:pt.x,y:pt.y,px:panX,py:panY,moved:false}}}return}
+   if(!drag||drag.id!==e.pointerId)return;skipClick=drag.moved;drag=null;viewport.classList.remove('dragging');
+  }
+  viewport.addEventListener('pointerup',endPointer);
+  viewport.addEventListener('pointercancel',endPointer);
+  viewport.addEventListener('lostpointercapture',endPointer);
+  viewport.addEventListener('pointerleave',e=>{if(drag&&!drag.moved)endPointer(e)});
   viewport.addEventListener('click',e=>{if(skipClick&&e.detail!==0){e.preventDefault();e.stopImmediatePropagation();skipClick=false}},true);
   viewport.addEventListener('wheel',e=>{
    if(!e.deltaY)return;
