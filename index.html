@@ -1,4 +1,4 @@
-<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Racines &amp; Héritage</title><meta name="racines-version" content="218"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; connect-src 'self' https://fyotpwtgmwdjptrssqcl.supabase.co; object-src 'none'; base-uri 'none'; form-action 'self'; frame-src 'none'; media-src 'self' data: blob:; worker-src 'none'"><style id="racines-css">
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Racines &amp; Héritage</title><meta name="description" content="Racines &amp; Héritage : explorez l’arbre généalogique public, ses branches, sa frise familiale et ses statistiques."><meta property="og:title" content="Racines &amp; Héritage"><meta property="og:description" content="Explorez l’arbre généalogique public : ancêtres, branches, frise familiale et statistiques."><meta property="og:type" content="website"><meta name="racines-version" content="219"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; connect-src 'self' https://fyotpwtgmwdjptrssqcl.supabase.co; object-src 'none'; base-uri 'none'; form-action 'self'; frame-src 'none'; media-src 'self' data: blob:; worker-src 'none'"><style id="racines-css">
 /* ── dialog211guard ── */
 dialog:not([open]){display:none!important;visibility:hidden!important}#personal68:not([open]){display:none!important;visibility:hidden!important}#personal68[open]{visibility:visible}
 /* ── bloc ── */
@@ -114,6 +114,7 @@ body.home65-active #main{box-sizing:border-box;margin:0 auto!important;width:100
 .home65-kicker{font-size:12px;letter-spacing:.13em;font-weight:650;color:#d4e4ff}
 .home65-hero h1{font:700 clamp(28px,6.6vw,48px)/1.07 Georgia,serif;color:#fff!important;margin:7px 0}
 .home65-hero p{margin:8px 0 0;color:#d9e7ff;font-size:16px}
+.home65-intro{background:#fff;border:1px solid var(--home65-edge);border-radius:17px;padding:16px 18px;text-align:center;box-shadow:0 4px 16px #284a7510}.home65-intro p{margin:0;color:var(--home65-ink);font-size:16px;line-height:1.5}.home65-intro .home65-privacy{margin-top:8px;font-size:13px;color:#4b6587}
 .home65-sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .home65-engine{display:grid;gap:7px}.home65-engine form{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:6px;margin:0;padding:5px;border:1px solid var(--home65-edge);border-radius:16px;background:#fff;box-shadow:0 4px 16px #284a7510}
 .home65-engine form:focus-within{border-color:#507cd5}
@@ -886,8 +887,14 @@ function icon65(type){
 }
 function home65(){
  const links=[['Arbre','tree','Ouvrir mon arbre',''],['Branches','branch','Mes branches',''],['Statistiques','bars','Statistiques','']];
+ const years=db.p.map(p=>y(p.birth)).filter(v=>v>=1000&&v<=2026);
+ const first=years.length?Math.min(...years):0,last=years.length?Math.max(...years):0;
+ const intro=db.p.length
+  ?`<section class="home65-intro" aria-label="Présentation"><p><strong>${db.p.length} ancêtres</strong> · <strong>${db.f.length} familles</strong>${first&&last?` · de <strong>${first}</strong> à <strong>${last}</strong>`:''}</p><p class="home65-privacy">${unlocked68?'':'En accès public, seules les personnes nées il y a plus de 120 ans, ou décédées, sont affichées. '}Cherchez un ancêtre par son prénom, son nom ou son année de naissance.</p></section>`
+  :`<section class="home65-intro" aria-label="Présentation"><p>Explorez l'arbre généalogique : ancêtres, branches, frise et statistiques.</p></section>`;
  return `<section class="home65" aria-labelledby="home65-title">
   <header class="home65-hero"><span class="home65-brand" aria-hidden="true">${icon65('tree')}</span><h1 id="home65-title">Racines &amp; Héritage</h1></header>
+  ${intro}
   <div class="home65-engine">
    <form id="home65-search" role="search">
     <label class="home65-sr" for="home65-query">Chercher une personne</label>
