@@ -1,4 +1,4 @@
-<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Racines &amp; Héritage</title><meta name="racines-version" content="192"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; connect-src 'self' https://fyotpwtgmwdjptrssqcl.supabase.co; object-src 'none'; base-uri 'none'; form-action 'self'; frame-src 'none'; media-src 'self' data: blob:; worker-src 'none'"><style>
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Racines &amp; Héritage</title><meta name="racines-version" content="193"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; connect-src 'self' https://fyotpwtgmwdjptrssqcl.supabase.co; object-src 'none'; base-uri 'none'; form-action 'self'; frame-src 'none'; media-src 'self' data: blob:; worker-src 'none'"><style>
 *{box-sizing:border-box}body{margin:0;background:#f4f6fa;color:#17283e;font:15px system-ui}aside{background:#10243e;color:white;padding:25px;position:fixed;width:235px;height:100vh;overflow:auto}aside h2{color:#e6c58a;font-family:Georgia}aside button{display:block;width:100%;text-align:left;background:transparent;color:#dce6f5;margin:5px 0}main{margin-left:235px;padding:32px;max-width:1600px}button,input,select,textarea{font:inherit;border:1px solid #d5dce5;border-radius:8px;padding:10px}button{cursor:pointer;background:#193b60;color:white;border:0}button:hover{filter:brightness(1.15)}input,select,textarea{background:white;color:#17283e;max-width:100%}h1{font-family:Georgia;font-size:34px;margin:0 0 8px}h2{font-size:20px}.muted{color:#65758a}.cards{display:flex;flex-wrap:wrap;gap:16px;margin:24px 0}.card,article{background:white;border:1px solid #e1e6ee;border-radius:14px;padding:20px;margin-bottom:12px}.card{flex:1;min-width:145px}.num{font-size:32px;font-weight:bold;color:#193b60}.toolbar{display:flex;gap:8px;flex-wrap:wrap;margin:15px 0}.tree{overflow:auto;background:white;border-radius:14px;padding:24px;min-height:300px}.node{display:flex;flex-direction:column;align-items:center;min-width:150px}.parents{display:flex;gap:18px;align-items:flex-end;justify-content:center;position:relative;padding-bottom:24px}.parents:after{content:'';position:absolute;bottom:0;height:24px;border-left:1px solid #9aacc0;left:50%}.person{background:#edf3fa;color:#193b60;border:1px solid #aebfd2;min-width:140px;max-width:210px;text-align:center}.person.f{background:#f8edf1;border-color:#d6b7c5}.line{display:flex;align-items:center;justify-content:space-between;gap:10px;border-bottom:1px solid #e4e9ef;padding:10px 0}.line button{flex-shrink:0}dialog{border:0;border-radius:16px;width:min(560px,95vw);padding:24px;box-shadow:0 10px 70px #0005}dialog::backdrop{background:#10243e99}label{display:block;margin:10px 0}label input,label select,label textarea{display:block;width:100%}small{display:block}.tag{color:#82622c} @media(max-width:700px){aside{position:static;width:auto;height:auto;padding:12px;display:flex;flex-wrap:wrap;gap:5px}aside h2{width:100%;margin:5px}aside button{width:auto;font-size:12px;margin:0}main{margin:0;padding:16px}h1{font-size:28px}}
 .tree{padding:12px;max-height:70vh;min-height:360px;background:#fff;overscroll-behavior:contain}.treeStage{position:relative;margin:auto}.treeCanvas{position:absolute;transform-origin:top left}.ancestor{position:absolute;width:198px;height:96px;text-align:center}.ancestor .person{width:198px;max-width:none;height:70px;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:5px 8px;border-radius:8px;border-left:4px solid #4779ad;box-shadow:0 2px 5px #17283e12}.ancestor .person.f{border-left-color:#b56d8a}.ancestor .person span{font-size:13px;font-weight:650;line-height:1.15;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.ancestor .person small{font-size:11px;margin-top:5px}.branch{background:#fff;color:#193b60;border:1px solid #aebfd2;font-size:11px;padding:3px 9px;margin-top:3px;height:23px;border-radius:12px}.treeCanvas svg{z-index:0}.ancestor{z-index:1}.tree{height:68vh;cursor:grab;user-select:none;touch-action:none;position:relative;background-image:radial-gradient(#dce4ef 1px,transparent 1px);background-size:20px 20px}.tree.dragging,.tree.dragging *{cursor:grabbing!important}.treeStage{margin:0 auto}.treeCanvas{left:0;top:0}.kinHead{display:flex;justify-content:space-between;align-items:flex-start}.kinHead h2{margin:5px 0}.kinGroup{border-top:1px solid #e1e6ee;padding:10px 0}.kinGroup h3{margin:4px 0 10px;font-size:15px}.kinGroup h3 small{display:inline;color:#65758a}.kinPerson{display:block;width:100%;text-align:left;background:#edf3fa;color:#193b60;margin:5px 0}.kinPerson small{margin-top:4px}dialog{max-height:88vh;overflow:auto}.sibstrip{position:absolute;left:205px;top:0;display:flex;gap:6px}.sibstrip button{width:144px;height:70px;background:#eef2f6;color:#243b53;border:1px dashed #91a4ba;font-size:12px;overflow:hidden}.ancestor .branch{padding:3px 6px}.treeCanvas{overflow:visible}body{background:#eef2f6;font-family:Inter,system-ui,sans-serif}aside{width:250px;background:#132b38;padding:24px 16px}aside h2{font-size:25px;line-height:1.15;color:#f0d7a1;margin:8px 8px 14px}aside small{margin:0 8px 25px;color:#a6bbc5;letter-spacing:1px;font-size:10px}aside button{border-radius:8px;padding:11px 14px}main{margin-left:250px;padding:36px 40px;max-width:none}h1{font-size:38px;color:#132b38}article,.card{border-radius:16px;box-shadow:0 3px 15px #132b3808}button{background:#23576a} .num{color:#23576a}.tree{border:1px solid #d5dfe6;height:72vh}.branchgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.pathstep{border-left:2px solid #a6bbc5;padding:8px 18px}.pathstep small{margin-bottom:5px;color:#65758a}.auditpair{border:1px solid #d5dfe6;border-radius:10px;padding:8px;margin:12px 0}summary{cursor:pointer;padding:12px 0} @media(max-width:700px){aside{width:auto}main{margin:0;padding:16px}.branchgrid{grid-template-columns:1fr}}.impScroll{overflow:auto;max-height:72vh;padding:18px;background:#f1f5f9;border-radius:12px}.impColumns{display:flex;gap:24px;align-items:flex-end;justify-content: safe center;min-width:max-content}.impColumn{width:230px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:4px}.impNode{box-sizing:border-box;width:100%;padding:12px;border:1px solid #94a3b8;border-radius:10px;background:white;color:#24364a;display:grid;gap:5px}.impTarget{background:#fff0d6;border:3px solid #ea850c}.impLink{color:#64748b;font-size:22px;line-height:20px}.trail-person .person{height:88px}.trail-person .person .trail-role{font-weight:700;margin-top:3px;color:#24364b}.trail-person .person strong{font-size:11px}.trail-person .person small{margin-top:2px}.trail-person{height:110px}.common-tree{outline:2px solid #d97706;outline-offset:1px}.common-tree strong{display:block;font-size:10px}.common-flash{animation:commonFlash .45s alternate 4}@keyframes commonFlash{to{box-shadow:0 0 0 7px #f59e0b,0 0 22px #f59e0b;background:#fde68a!important}}@media(prefers-reduced-motion:reduce){.common-tree{outline:2px solid #d97706;outline-offset:1px}.common-tree strong{display:block;font-size:10px}.common-flash{animation:none;outline:5px solid #f59e0b}}#storyPanel{position:fixed;right:18px;bottom:18px;width:min(560px,calc(100vw - 36px));max-height:75vh;overflow:auto;z-index:1000;background:white;border:2px solid #d97706;border-radius:16px;padding:20px;box-shadow:0 12px 40px #17283e44;font-size:15px;line-height:1.55}#storyPanel h2{margin:4px 0}#storyPanel h4{margin:4px 0}.storyBranches{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px}.storyBranches>div{background:#eff6ff;padding:12px;border-radius:10px}.storyBranches>div+div{background:#fff7ed}.storyUnion{background:#fff0cf;padding:12px;border-radius:10px}  .simpleAncestor{text-align:center;background:#fff0cf;border-radius:12px;padding:12px;margin:12px 0 4px}.simpleAncestor small{display:block;color:#785b20}.simpleBranch{text-align:center;line-height:1.35}.simpleArrow{font-size:13px;margin:8px 0;color:#2563eb}.simpleBranch.orange .simpleArrow{color:#b45309}.simpleHeart{text-align:center;color:#c24165;font-size:26px;line-height:1.2}.storyUnion{text-align:center;margin:4px 0} .storySteps{margin-top:12px;font-size:13px;text-align:center}.storySteps summary{cursor:pointer;font-weight:600;text-decoration:underline;text-underline-offset:3px}.storySteps[open]{border-top:1px solid currentColor;padding-top:8px}.storyWhy{padding:10px 12px;border-radius:10px;background:#fef3c7;color:#78350f}#storyPanel .kinHead{position:sticky;top:0;background:white;z-index:2} 
 .mobileMenu{display:none}.treeFull{display:none}
@@ -716,7 +716,7 @@ function quality124(data){
  const later=(a,z)=>a.kind==='valid'&&z.kind==='valid'&&(a.y>z.y||(a.y===z.y&&a.m&&z.m&&(a.m>z.m||(a.m===z.m&&a.d&&z.d&&a.d>z.d))));
  if(b&&d&&later(bd,dd))add('error','Décès avant la naissance',[p.id]);
  if(b&&d&&d-b>115)add('review','Âge au décès supérieur à 115 ans',[p.id]);
- if(!n||!p.birth||!p.place||(p.dead&&!p.death))add('missing','À compléter : '+[!n?'nom':'',!p.birth?'naissance':'',!p.place?'lieu de naissance':'',p.dead&&!p.death?'décès':''].filter(Boolean).join(', '),[p.id]);
+ if(!n||!p.birth||!p.place||!['M','F'].includes(p.sex)||(p.dead&&!p.death))add('missing','À compléter : '+[!n?'nom':'',!p.birth?'naissance':'',!p.place?'lieu de naissance':'',!['M','F'].includes(p.sex)?'sexe':'',p.dead&&!p.death?'décès':''].filter(Boolean).join(', '),[p.id]);
  if(n&&b){const key=n+'|'+b;if(!groups.has(key))groups.set(key,[]);groups.get(key).push(p.id)}
  }
  for(const ids of groups.values())if(ids.length>1)add('review','Doublon possible : même nom et année de naissance',ids);
@@ -744,17 +744,55 @@ function quality124(data){
  for(const id of people.keys())walk(id);
  return rows;
 }
-let qualityFilter124='error',qualityLimit124=50;
-function qualityPage124(){
- if(!unlocked68)return;const box=document.getElementById('adminBody69'),rows=quality124(db),labels={error:'Incohérences',review:'À vérifier',missing:'Fiches à compléter'};
- box.innerHTML='<section class="quality124"><h3>Contrôle qualité</h3><p>Analyse de l’arbre actif : '+db.p.length+' personnes. Aucun changement automatique.</p><div class="quality124tabs">'+Object.keys(labels).map(k=>'<button type="button" data-filter="'+k+'" aria-pressed="'+(k===qualityFilter124)+'"><strong>'+rows.filter(r=>r.type===k).length+'</strong> '+labels[k]+'</button>').join('')+'</div><p class="muted">Les dates invalides et futures sont signalées. Les formats non reconnus sont à vérifier. Les dates approximatives ne sont pas comparées.</p><div id="quality124list"></div></section>';
- box.querySelectorAll('[data-filter]').forEach(b=>b.onclick=()=>{qualityFilter124=b.dataset.filter;qualityLimit124=50;qualityPage124()});
- const matches=rows.filter(r=>r.type===qualityFilter124),list=box.querySelector('#quality124list');
- list.innerHTML=matches.slice(0,qualityLimit124).map(r=>'<article><b>'+esc(r.label)+'</b>'+r.ids.map(id=>{const p=get(id);return p?'<div class="admin69row"><span>'+esc(personName67(p.name))+' <small>'+esc(p.birth||'')+'</small></span><button type="button" data-quality-id="'+esc(id)+'">Modifier</button></div>':'<small>Référence introuvable</small>'}).join('')+'</article>').join('')||'<p>Aucun signalement dans cette catégorie.</p>';
- list.querySelectorAll('[data-quality-id]').forEach(b=>b.onclick=()=>{if(unlocked68)adminAction69('edit',b.dataset.qualityId)});
- if(matches.length>qualityLimit124){const b=document.createElement('button');b.textContent='Afficher 50 résultats de plus';b.onclick=()=>{qualityLimit124+=50;qualityPage124()};list.append(b)}
-}
 
+let qualityFilter124='dates',qualityLimit124=50,qualitySearch193='',qualitySeverity193='all';
+function qualityCategory193(r){
+ if(r.type==='missing')return 'missing';
+ if(/Doublon possible|Famille potentiellement en double/.test(r.label))return 'duplicates';
+ if(/^(Naissance :|Décès :|Décès avant la naissance|Âge au décès)/.test(r.label))return 'dates';
+ return 'links';
+}
+function qualityDateFields193(r,id){
+ if(r.type!=='error')return [];
+ if(/^Naissance :/.test(r.label))return ['birth'];
+ if(/^Décès :/.test(r.label))return ['death'];
+ if(r.label==='Décès avant la naissance')return ['birth','death'];
+ if(r.label==='Enfant né avant son parent')return ['birth'];
+ return [];
+}
+function qualityPage124(){
+ if(!unlocked68)return;
+ const host=document.getElementById('adminBody69'),rows=quality124(db);
+ const cats=[['duplicates','Doublons possibles'],['dates','Dates incohérentes'],['links','Liens familiaux'],['missing','Fiches incomplètes']];
+ const norm=v=>String(v||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim();
+ host.innerHTML='<section class="q193"><h3>Contrôle qualité</h3><p class="muted">Analyse de '+db.p.length+' personnes. Les erreurs sont distinctes des vérifications et des informations manquantes. Aucune correction automatique.</p><div class="q193tabs"></div><div class="q193tools"><label>Rechercher<input type="search" placeholder="Nom, année ou anomalie"></label><label>Niveau<select><option value="all">Tous les niveaux</option><option value="error">Erreur détectée</option><option value="review">À vérifier</option><option value="missing">À compléter</option></select></label></div><p class="muted q193info" role="status"></p><div class="q193list"></div><p class="muted">Les dates approximatives ne sont pas comparées. Une date en rouge doit être vérifiée dans les actes : la valeur exacte n’est pas devinée.</p></section>';
+ const box=host.querySelector('.q193'),tabs=box.querySelector('.q193tabs'),q=box.querySelector('input'),select=box.querySelector('select'),list=box.querySelector('.q193list');
+ const el=(tag,txt,parent)=>{const n=document.createElement(tag);if(txt!=null)n.textContent=txt;if(parent)parent.append(n);return n};
+ const button=(parent,label,fn)=>{const b=el('button',label,parent);b.type='button';b.onclick=()=>{if(unlocked68&&adminSection69==='quality')fn()};return b};
+ for(const [key,label] of cats){const btn=button(tabs,'',()=>{qualityFilter124=key;qualityLimit124=50;qualitySeverity193='all';select.value='all';draw();host.querySelector('.q193extra')?.toggleAttribute('hidden',false)});btn.dataset.cat=key;el('strong',String(rows.filter(r=>qualityCategory193(r)===key).length),btn);el('span',label,btn)}
+ q.value=qualitySearch193;select.value=qualitySeverity193;
+ function draw(){
+ const terms=norm(qualitySearch193).split(/\s+/).filter(Boolean);
+ const found=rows.filter(r=>qualityCategory193(r)===qualityFilter124&&(qualitySeverity193==='all'||r.type===qualitySeverity193)&&terms.every(t=>norm([r.label,...r.ids.map(id=>{const p=get(id);return p?[p.name,p.birth,p.death,p.place].join(' '):''})].join(' ')).includes(t))).sort((a,b)=>({error:0,review:1,missing:2}[a.type]-{error:0,review:1,missing:2}[b.type]));
+ tabs.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.cat===qualityFilter124)));
+ box.querySelector('.q193info').textContent=found.length+' signalement(s) · '+(cats.find(c=>c[0]===qualityFilter124)?.[1]||'');
+ list.replaceChildren();
+ for(const r of found.slice(0,qualityLimit124)){
+  const card=el('article',null,list);card.className='q193card';card.dataset.severity=r.type;
+  el('small',({error:'Erreur détectée',review:'À vérifier',missing:'À compléter'})[r.type],card).className='q193severity';
+  el('h4',r.label,card);
+  for(const id of r.ids){const p=get(id);if(!p){el('p','Référence introuvable',card);continue}
+   const line=el('div',null,card);line.className='q193person';const label=el('div',null,line);el('b',p.name||'Sans nom',label);
+   const dates=el('div',null,label);dates.className='q193dates';const fields=qualityDateFields193(r,id);
+   for(const [k,t] of [['birth','Naissance'],['death','Décès']]){const span=el('span',t+' : '+(p[k]||'—'),dates);if(fields.includes(k))span.className='q193bad'}
+   button(line,r.type==='error'?'Corriger':r.type==='missing'?'Compléter':'Vérifier',()=>{adminAction69('edit',id);const form=document.getElementById('pf');if(form)for(const k of fields){const input=form.elements.namedItem(k);if(input){input.classList.add('q193badinput');input.setAttribute('aria-describedby','q193hint')}}if(form&&fields.length){const hint=el('p','Date(s) à vérifier : '+r.label);hint.id='q193hint';hint.className='q193bad';form.prepend(hint)}});
+  }
+ }
+ if(!found.length)el('p','Aucun signalement pour ces critères.',list);
+ if(found.length>qualityLimit124)button(list,'Afficher 50 résultats de plus',()=>{qualityLimit124+=50;draw()});
+ }
+ q.oninput=()=>{qualitySearch193=q.value;qualityLimit124=50;draw()};select.onchange=()=>{qualitySeverity193=select.value;qualityLimit124=50;draw()};draw();
+}
 function adminTab69(t){if(!unlocked68)return;adminSection69=t;adminRender69()}
 function adminAction69(kind,id){if(!unlocked68)return; if(kind==='add')edit();else if(kind==='edit'&&get(id))edit(id);else if(kind==='family'&&get(id))quickAdd(id);else if(kind==='diagnostic'&&get(id))diagnostic117(id);}
 function adminRender69(){if(!unlocked68)return;document.getElementById('adminCount69').textContent=db.p.length;document.getElementById('adminFamilies69').textContent=db.f.length;let b=document.getElementById('adminBody69');if(adminSection69==='quality'){qualityPage124();return}if(adminSection69==='families'){families189Page();return}if(adminSection69==='people'){people190Page();return}else if(adminSection69==='data'){b.innerHTML='<h3>Données et sauvegardes</h3>'+backup111Status()+'<p>Enregistrez une sauvegarde avant tout remplacement.</p><button onclick="this.closest(&quot;dialog&quot;).close();go(&quot;Comparateur GEDCOM&quot;)">Comparer deux GEDCOM</button><button onclick="backup111Export()">Exporter une sauvegarde</button><button onclick="download(db.raw,\'original.ged\')">GEDCOM original</button><label>Importer un GEDCOM<input type="file" accept=".ged,.txt" onchange="importGed(this).then(adminRender69)"></label><label>Restaurer une sauvegarde<input type="file" accept=".json" onchange="restore(this).then(adminRender69)"></label><button onclick="previous57();adminRender69()">Restaurer la sauvegarde précédente</button>'}else{b.innerHTML='<h3>Réglages du site</h3><p>Son des implexes et préférences sur cet appareil.</p><button onclick="this.closest(&quot;dialog&quot;).close();go(&quot;Réglages&quot;)">Réglages avancés</button><button onclick="toggleSound();adminRender69()">'+(soundEnabled?'Désactiver':'Activer')+' le son</button><button onclick="testSound()">Écouter le son</button><p>La personnalisation globale et la publication automatique nécessiteront une prochaine étape.</p>'}}
@@ -2216,5 +2254,46 @@ function research192Page(){
  }
  q.oninput=()=>{st.query=q.value;st.page=0;draw()};selects.forEach(x=>x.onchange=()=>{st[x.dataset.key]=x.value;st.page=0;draw()});prev.onclick=()=>{st.page--;draw()};next.onclick=()=>{st.page++;draw()};sync();draw();
 }
+</script>
+
+<style>
+#personal68 .q193tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:14px 0}
+#personal68 .q193tabs button{background:#fff;color:#234e78;border:1px solid #dce5ef;text-align:left;white-space:normal;padding:12px;box-shadow:none}
+#personal68 .q193tabs strong{display:block;font-size:24px}
+#personal68 .q193tabs button[data-cat=dates]{color:#a41e29;border-color:#e4aab0}
+#personal68 .q193tabs button[data-cat=duplicates]{color:#94510d;border-color:#e8c5a0}
+#personal68 .q193tabs button[aria-pressed=true]{background:#234e78;color:white;border-color:#234e78}
+#personal68 .q193tabs button[data-cat=dates][aria-pressed=true]{background:#a41e29;color:white;border-color:#a41e29}
+#personal68 .q193tabs button[data-cat=duplicates][aria-pressed=true]{background:#94510d;color:white;border-color:#94510d}
+#personal68 .q193tools{display:grid;grid-template-columns:2fr 1fr;gap:10px}
+#personal68 .q193tools label{margin:0}
+#personal68 .q193tools input,#personal68 .q193tools select{width:100%;box-sizing:border-box}
+#personal68 .q193card{background:white;border:1px solid #dce5ef;border-left:4px solid #3475b4;border-radius:10px;margin:9px 0;padding:12px}
+#personal68 .q193card[data-severity=error]{border-left-color:#b32635}
+#personal68 .q193card[data-severity=review]{border-left-color:#b36b20}
+#personal68 .q193card h4{margin:5px 0 10px;font-size:15px}
+#personal68 .q193severity{color:#234e78;font-weight:700}
+#personal68 .q193card[data-severity=error] .q193severity,#personal68 .q193card[data-severity=error] h4,#personal68 .q193bad,#dlg .q193bad{color:#a41e29!important;font-weight:700}
+#personal68 .q193card[data-severity=review] .q193severity{color:#94510d}
+#personal68 .q193person{display:flex;justify-content:space-between;align-items:center;gap:8px;border-top:1px solid #e5ebf2;padding:8px 0}
+#personal68 .q193dates{display:flex;flex-wrap:wrap;gap:6px 14px;color:#52677b;font-size:13px;margin-top:4px}
+#dlg .q193badinput{border:2px solid #b32635!important;background:#fff5f5!important;color:#8e1924!important}
+#personal68 .q193extra{margin-top:18px}
+#personal68 .q193extra>summary{cursor:pointer;font-weight:700;padding:12px;background:#e6eef7;border-radius:8px}
+@media(max-width:700px){#personal68 .q193tabs{grid-template-columns:repeat(2,minmax(0,1fr))}#personal68 .q193tools{grid-template-columns:1fr}#personal68 .q193person{align-items:flex-start;flex-wrap:wrap}}
+</style>
+<script>
+(function(){
+ const old=qualityPage124;
+ qualityPage124=function(){
+  old();if(!unlocked68)return;
+  const host=document.getElementById('adminBody69'),main=host.querySelector('.q193');if(!main)return;
+  const panels=[...host.children].filter(x=>x!==main);
+  if(!panels.length)return;
+  const extra=document.createElement('details');extra.className='q193extra';const summary=document.createElement('summary');summary.textContent='Outils avancés : comparaison, fusion et anciens lots';extra.append(summary);
+  for(const p of panels)extra.append(p);
+  host.append(extra);
+ };
+})();
 </script>
 </body></html>
