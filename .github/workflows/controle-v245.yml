@@ -1,0 +1,16 @@
+name: Test de mise en page V245
+on:
+  push:
+    branches: [codex/controle-v245]
+permissions:
+  contents: read
+jobs:
+  affichage:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: node tests/regression.cjs
+      - run: node tests/layout.cjs
