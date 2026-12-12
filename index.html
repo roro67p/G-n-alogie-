@@ -1262,8 +1262,26 @@ function branchPage(){
  return '<section class="branch104"><div class="branch104hero"><h2>Mes racines familiales</h2><p>Deux branches, une seule histoire.</p></div><label>Personne de référence<select onchange="branchRef104=this.value;render()">'+options(ref.id)+'</select></label><div class="branch104diagram">'+node(A,'Branche paternelle','father')+node(B,'Branche maternelle','mother')+'<div class="branch104join"></div><div class="branch104root">'+(publicPerson(ref)?escName(ref):ref.id===voiceHome?'Moi':'Personne sélectionnée')+'</div></div><h2>Comparaison des branches</h2><div class="family133metrics">'+compare('Ancêtres retrouvés (parents inclus)',A.people.length,B.people.length)+compare('Générations remontées',A.depth,B.depth)+compare('Année de naissance renseignée',coverage(A),coverage(B),' %',100)+'</div><p class="branch104note">Calcul depuis la personne de référence : parent = génération 1. La profondeur correspond au plus long chemin de filiation connu. Les pourcentages incluent les fiches sans année connue dans le dénominateur.</p><div class="branch104grid">'+side(A,'Côté paternel','father')+side(B,'Côté maternel','mother')+'</div><section class="branch104card"><h3>Ancêtres communs aux deux branches</h3><div class="branch104total"><b>'+shared.length+'</b> en commun · <b>'+unique.size+'</b> distincts au total</div><details><summary>Voir les ancêtres communs décédés</summary>'+ (shared.map(get).filter(publicPerson).map(p=>button(p)).join('')||'<p class="muted">Aucun ancêtre commun décédé à afficher.</p>')+'</details></section><p class="branch104note">Les parents sont identifiés selon le sexe renseigné. Les ancêtres communs sont comptés dans chaque branche mais une seule fois dans le total distinct. Les filiations inconnues ne sont pas inventées.'+(A.cycle||B.cycle?' Un lien circulaire a été ignoré : la profondeur doit être vérifiée.':'')+'</p></section>';
 }
 function validate57(n){if(!n||!Array.isArray(n.p)||!n.p.length||!Array.isArray(n.f)||!Array.isArray(n.notes))throw Error('Structure invalide');let ids=new Set();for(let p of n.p){if(!p||typeof p.id!=='string'||!/^@[A-Za-z0-9_-]+@$/.test(p.id)||ids.has(p.id))throw Error('Identifiant individuel invalide ou dupliqué');ids.add(p.id)}let fam=new Set();for(let f of n.f){if(!f||typeof f.id!=='string'||!/^@[A-Za-z0-9_-]+@$/.test(f.id)||fam.has(f.id)||!Array.isArray(f.parents)||!Array.isArray(f.children)||[...f.parents,...f.children].some(id=>!ids.has(id)))throw Error('Famille ou référence invalide');fam.add(f.id)}return n}
-function apply57(n,backup=true){if(!unlocked68){personal68();return false;}validate57(n);let previous=JSON.stringify(db),next=JSON.stringify(n);try{backup111Write(next,previous);backup111Baseline=next}catch(e){alert('Stockage insuffisant. Exportez votre sauvegarde avant de réessayer. Aucune donnée active remplacée.');return false}db=n;lookup86=undefined;voiceHome=db.p.find(p=>p.id==='@I3@')?.id||db.p[0]?.id;root=voiceHome;mobileRoot=root;mobileFocus=root;mfOpen=new Set(['r','r0','r1']);mfSibs.clear();mfFamilies.clear();mfPos=null;collapsed.clear();go('Accueil');return true}
-function validateImport166(n){validate57(n);const plain=x=>x!==null&&typeof x==='object'&&!Array.isArray(x);const fields=['name','sex','birth','death','place','deathplace','job','sourceNotes'];for(const p of n.p){if(!plain(p))throw Error('Fiche individuelle invalide');for(const k of fields)if(p[k]!=null&&typeof p[k]!=='string')throw Error('Champ individuel invalide : '+k);if(p.dead!=null&&typeof p.dead!=='boolean')throw Error('Indication de décès invalide')}for(const f of n.f){if(!plain(f)||new Set(f.parents).size!==f.parents.length||new Set(f.children).size!==f.children.length||f.parents.some(id=>f.children.includes(id)))throw Error('Lien familial incohérent')}for(const note of n.notes){if(!plain(note)||['title','body','photo'].some(k=>note[k]!=null&&typeof note[k]!=='string'))throw Error('Note invalide');if(note.photo&&!/^data:image\/(?:png|jpeg|jpg|gif|webp|avif|heic|heif|bmp|tiff);base64,[A-Za-z0-9+/=\s]+$/i.test(note.photo))throw Error('Photo de note non prise en charge')}if(n.raw!=null&&typeof n.raw!=='string')throw Error('GEDCOM source invalide');if(n.history136!=null&&!Array.isArray(n.history136))throw Error('Historique invalide');return n}
+function apply57(n,backup=true){if(!unlocked68){personal68();return false;}validateLinks246(n);let previous=JSON.stringify(db),next=JSON.stringify(n);try{backup111Write(next,previous);backup111Baseline=next}catch(e){alert('Stockage insuffisant. Exportez votre sauvegarde avant de réessayer. Aucune donnée active remplacée.');return false}db=n;lookup86=undefined;voiceHome=db.p.find(p=>p.id==='@I3@')?.id||db.p[0]?.id;root=voiceHome;mobileRoot=root;mobileFocus=root;mfOpen=new Set(['r','r0','r1']);mfSibs.clear();mfFamilies.clear();mfPos=null;collapsed.clear();go('Accueil');return true}
+function validateLinks246(n){
+ validate57(n);
+ const next=new Map(n.p.map(p=>[p.id,new Set()])),degree=new Map(n.p.map(p=>[p.id,0]));
+ for(const f of n.f){
+  if(f.parents.length>2)throw Error('Plus de deux parents dans la famille '+f.id+' : vérifiez les unions avant de continuer.');
+  if(new Set(f.parents).size!==f.parents.length||new Set(f.children).size!==f.children.length)throw Error('Lien répété dans la famille '+f.id);
+  for(const parent of f.parents)for(const child of f.children){
+   const links=next.get(parent);
+   if(!links.has(child)){links.add(child);degree.set(child,degree.get(child)+1)}
+  }
+ }
+ const queue=n.p.filter(p=>degree.get(p.id)===0).map(p=>p.id);
+ for(let i=0;i<queue.length;i++)for(const child of next.get(queue[i])){
+  degree.set(child,degree.get(child)-1);if(degree.get(child)===0)queue.push(child);
+ }
+ if(queue.length!==n.p.length)throw Error('Cycle de filiation : une personne figure parmi ses propres ancêtres. Opération annulée.');
+ return n;
+}
+function validateImport166(n){validateLinks246(n);const plain=x=>x!==null&&typeof x==='object'&&!Array.isArray(x);const fields=['name','sex','birth','death','place','deathplace','job','sourceNotes'];for(const p of n.p){if(!plain(p))throw Error('Fiche individuelle invalide');for(const k of fields)if(p[k]!=null&&typeof p[k]!=='string')throw Error('Champ individuel invalide : '+k);if(p.dead!=null&&typeof p.dead!=='boolean')throw Error('Indication de décès invalide')}for(const f of n.f){if(!plain(f)||new Set(f.parents).size!==f.parents.length||new Set(f.children).size!==f.children.length||f.parents.some(id=>f.children.includes(id)))throw Error('Lien familial incohérent')}for(const note of n.notes){if(!plain(note)||['title','body','photo'].some(k=>note[k]!=null&&typeof note[k]!=='string'))throw Error('Note invalide');if(note.photo&&!/^data:image\/(?:png|jpeg|jpg|gif|webp|avif|heic|heif|bmp|tiff);base64,[A-Za-z0-9+/=\s]+$/i.test(note.photo))throw Error('Photo de note non prise en charge')}if(n.raw!=null&&typeof n.raw!=='string')throw Error('GEDCOM source invalide');if(n.history136!=null&&!Array.isArray(n.history136))throw Error('Historique invalide');return n}
 async function readImport166(file){if(!file||file.size>25*1024*1024)throw Error('Fichier trop volumineux (maximum 25 Mo)');return file.text()}
 async function importGed(el){if(!el.files[0])return;try{let next=validateImport166(parse(await readImport166(el.files[0])));if(!await ui215Confirm('Importer '+next.p.length+' personnes ? Les données locales seront remplacées.'))return;apply57(next)}catch(e){alert('GEDCOM non importé : '+e.message)}finally{el.value=''}}
 async function restore(el){if(!el.files[0])return;try{let n=validateImport166(JSON.parse(await readImport166(el.files[0])));if(await ui215Confirm('Restaurer '+n.p.length+' personnes ?'))apply57(n)}catch(e){alert('Sauvegarde invalide : '+e.message)}finally{el.value=''}}
@@ -2022,6 +2040,7 @@ function archivePage142(){
     try{
      const archive=validate57(await call(a.date));if(!valid())return;
      if(!restore){download(JSON.stringify(archive),'racines-archive-'+a.date+'.json');return}
+     validateLinks246(archive);
      if(busy)throw Error('Synchronisation en cours. Réessayez.');
      busy=true;
      try{
@@ -2176,7 +2195,7 @@ const main=document.getElementById('main');let pending=false;const observer=new 
    if(e.merge148){const i=next.p.findIndex(x=>x.id===e.merge148.keep);next.p[i]=copy(e.merge148.before)}
    for(const f of e.families||[]){const i=next.f.findIndex(x=>x.id===f.before.id);if(i<0)next.f.push(copy(f.before));else next.f[i]=copy(f.before)}
   }else return;
-  try{validate57(next)}catch(err){alert('Restauration impossible : '+err.message);return}
+  try{validateLinks246(next)}catch(err){alert('Restauration impossible : '+err.message);return}
   const previous=db;db=next;lookup86=undefined;
   if(!save()){db=previous;lookup86=undefined;return}
   render();adminRender69();
@@ -2246,7 +2265,7 @@ const main=document.getElementById('main');let pending=false;const observer=new 
    if(f.parents.includes(keep)&&f.children.includes(keep))throw Error('La fusion créerait un lien de filiation impossible.');
   }
   next.p=next.p.filter(p=>p.id!==drop);
-  validate57(next);
+  validateLinks246(next);
   if(cycle148(next))throw Error('Un cycle de filiation est présent : fusion bloquée.');
   const rr=relations148(next,keep);
   if(!uniq148([...ar.children,...br.children]).every(x=>rr.children.includes(x))||!uniq148([...ar.partners,...br.partners]).every(x=>rr.partners.includes(x)))throw Error('Un lien familial serait perdu.');
