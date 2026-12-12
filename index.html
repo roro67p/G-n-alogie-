@@ -3425,6 +3425,7 @@ function mf208Edge(x1,y1,x2,y2){const mid=y2-15,dx=x2-x1,r=Math.min(9,Math.abs(d
   const f=dlg.querySelector('form'),st=dlg.querySelector('.c230status');
   dlg.querySelector('.c230close').onclick=dlg.querySelector('.c230cancel').onclick=()=>dlg.close();
   const inp=f.querySelector('input[type=file]'),list=f.querySelector('.c231list');let picked=[];
+  const uploaded247=new WeakMap();
   const okType=x=>/^image\//.test(x.type)||x.type==='application/pdf'||/\.(jpe?g|png|webp|heic|heif|pdf)$/i.test(x.name);
   const size=n=>n>=1048576?(n/1048576).toFixed(1).replace('.',',')+' Mo':Math.max(1,Math.round(n/1024))+' Ko';
   const drawFiles=()=>{list.replaceChildren(...picked.map((x,i)=>{const li=document.createElement('li');const t=document.createElement('span');t.textContent=x.name+' · '+size(x.size);const b=document.createElement('button');b.type='button';b.className='c231rm';b.setAttribute('aria-label','Retirer '+x.name);b.textContent='Retirer';b.onclick=()=>{picked.splice(i,1);drawFiles()};li.append(t,b);return li}))};
@@ -3439,12 +3440,17 @@ function mf208Edge(x1,y1,x2,y2){const mid=y2-15,dx=x2-x1,r=Math.min(9,Math.abs(d
    const name=d.name.trim(),email=d.email.trim(),message=d.message.trim();
    if(!name||!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)||message.length<5||(message===pre.trim()&&!picked.length)){st.textContent='Merci de remplir votre nom, une adresse e-mail valide et votre message.';st.className='c230status c230err';return}
    const btn=f.querySelector('[type=submit]');btn.disabled=true;btn.textContent='Envoi…';st.className='c230status';st.textContent='';
-   try{const files=[];for(let i=0;i<picked.length;i++){st.textContent='Envoi du fichier '+(i+1)+' sur '+picked.length+'…';files.push(await upload(picked[i]))}
+   const batch=picked.slice();inp.disabled=true;list.querySelectorAll('button').forEach(b=>b.disabled=true);
+   try{const files=[];for(const x of batch){
+    st.textContent='Envoi du fichier '+(files.length+1)+' sur '+batch.length+'…';
+    if(!uploaded247.has(x))uploaded247.set(x,await upload(x));
+    files.push(uploaded247.get(x));
+   }
     st.textContent='';
     const r=await fetch(SB+'/rest/v1/racines_messages',{method:'POST',headers:{apikey:KEY,'Content-Type':'application/json',Prefer:'return=minimal'},body:JSON.stringify({name,email,message,person_id:p?p.id:null,person_name:p?full(p):null,kind:kind||'contact',...(files.length?{files}:{})})});
     if(!r.ok)throw new Error(r.status);
     f.replaceChildren();const ok=document.createElement('p');ok.className='c230done';ok.textContent='Merci ! Votre message a bien été envoyé. L’auteur vous répondra par e-mail.';const c=document.createElement('button');c.type='button';c.className='h230primary';c.textContent='Fermer';c.onclick=()=>dlg.close();f.append(ok,c);c.focus()}
-   catch(err){btn.disabled=false;btn.textContent='Envoyer';st.className='c230status c230err';st.textContent=String(err.message).startsWith('upload')?'Le fichier n’a pas pu être envoyé. Vérifiez votre connexion ou essayez sans fichier.':'Le message n’a pas pu être envoyé. Réessayez dans un moment.'}};
+   catch(err){inp.disabled=false;list.querySelectorAll('button').forEach(b=>b.disabled=false);btn.disabled=false;btn.textContent='Envoyer';st.className='c230status c230err';st.textContent=String(err.message).startsWith('upload')?'Le fichier n’a pas pu être envoyé. Vérifiez votre connexion ou essayez sans fichier.':'Le message n’a pas pu être envoyé. Réessayez dans un moment.'}};
   if(!dlg.open)dlg.showModal();
   setTimeout(()=>f.name.focus(),30);
  };
@@ -3452,6 +3458,16 @@ function mf208Edge(x1,y1,x2,y2){const mid=y2-15,dx=x2-x1,r=Math.min(9,Math.abs(d
  const box=document.createElement('dialog');box.id='inbox230';box.setAttribute('aria-labelledby','inbox230title');document.body.append(box);
  box.addEventListener('close',()=>box.replaceChildren());
  async function api(path,opt={}){const t=typeof cloudToken230==='function'?cloudToken230():null;if(!t)throw new Error('session');const r=await fetch(SB+'/rest/v1/'+path,{...opt,headers:{apikey:KEY,Authorization:'Bearer '+t,'Content-Type':'application/json',...(opt.headers||{})}});if(!r.ok)throw new Error(String(r.status));return r.status===204?null:r.json()}
+ async function removeAttachments247(row){
+  const paths=[...new Set((row.files||[]).map(x=>x.path))];
+  if(!paths.length)return;
+  const token=cloudToken230();
+  if(!token||!paths.every(x=>typeof x==='string'&&/^inbox\/\d{4}-\d{2}\/[\w.-]+$/.test(x)))throw Error('documents');
+  const response=await fetch(SB+'/storage/v1/object/racines-documents',{method:'DELETE',headers:{apikey:KEY,Authorization:'Bearer '+token,'Content-Type':'application/json'},body:JSON.stringify({prefixes:paths})});
+  if(!response.ok)throw Error('documents');
+  const removed=await response.json();
+  if(!Array.isArray(removed)||!paths.every(path=>removed.some(item=>item.name===path)))throw Error('documents');
+ }
  window.inbox230Open=async function(){
   if(!unlocked68){personal68();return}
   box.innerHTML=`<header class="c230head"><div><small>ESPACE PERSONNEL</small><h2 id="inbox230title">Messages reçus</h2></div><button type="button" class="c230close" aria-label="Fermer">×</button></header><div class="i230body"><p class="c230status" role="status">Chargement…</p></div>`;
@@ -3465,7 +3481,17 @@ function mf208Edge(x1,y1,x2,y2){const mid=y2-15,dx=x2-x1,r=Math.min(9,Math.abs(d
   const fileLinks=r=>Array.isArray(r.files)&&r.files.length?`<ul class="i231files">${r.files.map(x=>`<li>${urls.get(x.path)?`<a href="${E(urls.get(x.path))}" target="_blank" rel="noopener">${E(x.name||'Fichier')}</a>`:`<span>${E(x.name||'Fichier')} (lien indisponible)</span>`}<small>${x.size?' · '+(x.size>=1048576?(x.size/1048576).toFixed(1).replace('.',',')+' Mo':Math.max(1,Math.round(x.size/1024))+' Ko'):''}</small></li>`).join('')}</ul>`:'';
   body.innerHTML=`<p class="c230status">${rows.length} message${rows.length>1?'s':''} · ${rows.filter(r=>r.status==='new').length} non lu${rows.filter(r=>r.status==='new').length>1?'s':''}</p><ul class="i230list">${rows.map(r=>`<li class="${r.status==='new'?'i230new':''}"><div class="i230meta"><strong>${E(r.name)}</strong> · <a href="mailto:${E(r.email)}?subject=${encodeURIComponent('Racines & Héritage'+(r.person_name?' – '+r.person_name:''))}">${E(r.email)}</a><span>${E(new Date(r.created_at).toLocaleString('fr-FR',{dateStyle:'medium',timeStyle:'short'}))}${r.kind&&r.kind!=='contact'?' · '+E(r.kind==='erreur'?'Erreur signalée':'Document proposé'):''}</span></div>${r.person_id&&get(r.person_id)?`<button type="button" class="h230linkbtn" onclick="document.getElementById('inbox230').close();fiche230('${A(r.person_id)}')">Fiche : ${E(r.person_name||full(get(r.person_id)))}</button>`:''}<p class="i230msg">${E(r.message)}</p>${fileLinks(r)}<div class="i230actions">${r.status==='new'?`<button type="button" class="h230secondary" data-read="${r.id}">Marquer comme lu</button>`:''}<button type="button" class="h230secondary i230del" data-del="${r.id}">Supprimer</button></div></li>`).join('')}</ul>`;
   body.querySelectorAll('[data-read]').forEach(b=>b.onclick=async()=>{b.disabled=true;try{await api('racines_messages?id=eq.'+b.dataset.read,{method:'PATCH',headers:{Prefer:'return=minimal'},body:JSON.stringify({status:'read'})});inbox230Open()}catch(e){b.disabled=false;ui215Toast?.('Action impossible','error')}});
-  body.querySelectorAll('[data-del]').forEach(b=>b.onclick=async()=>{if(!(await ui215Confirm('Supprimer définitivement ce message ?')))return;b.disabled=true;try{const row=rows.find(r=>String(r.id)===b.dataset.del);const ps=Array.isArray(row?.files)?row.files.map(x=>x.path):[];if(ps.length){await fetch(SB+'/storage/v1/object/racines-documents',{method:'DELETE',headers:{apikey:KEY,Authorization:'Bearer '+cloudToken230(),'Content-Type':'application/json'},body:JSON.stringify({prefixes:ps})}).catch(()=>{})}await api('racines_messages?id=eq.'+b.dataset.del,{method:'DELETE',headers:{Prefer:'return=minimal'}});inbox230Open()}catch(e){b.disabled=false;ui215Toast?.('Suppression impossible','error')}});
+  body.querySelectorAll('[data-del]').forEach(b=>b.onclick=async()=>{
+   if(!await ui215Confirm('Supprimer définitivement ce message et ses pièces jointes ?'))return;
+   b.disabled=true;
+   try{
+    const row=rows.find(r=>String(r.id)===b.dataset.del);
+    if(!row||!unlocked68)throw Error('session');
+    await removeAttachments247(row);
+    await api('racines_messages?id=eq.'+encodeURIComponent(b.dataset.del),{method:'DELETE',headers:{Prefer:'return=minimal'}});
+    inbox230Open();
+   }catch(e){b.disabled=false;ui215Toast?.('Suppression non confirmée. Vérifiez le message et ses pièces jointes avant de réessayer.','error')}
+  });
  };
  if(view==='Accueil'&&!/^#\/personne\//.test(location.hash))render();
 })();
