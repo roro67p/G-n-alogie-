@@ -22,3 +22,6 @@ jobs:
           node tests/tree.cjs
           google-chrome --headless --disable-gpu --disable-background-networking --host-resolver-rules="MAP * ~NOTFOUND" --window-size=1366,768 --virtual-time-budget=1600 --screenshot=desktop.png file://$PWD/apercu.html
           base64 -w 8000 desktop.png | sed 's/^/IMAGE246 /'
+          echo '<!doctype html><style>body{margin:0}iframe{border:0}</style><iframe src="apercu.html" width="390" height="844"></iframe>' > telephone.html
+          google-chrome --headless --disable-gpu --disable-background-networking --host-resolver-rules="MAP * ~NOTFOUND" --window-size=520,850 --virtual-time-budget=1600 --screenshot=phone.png file://$PWD/telephone.html
+          base64 -w 8000 phone.png | sed 's/^/PHONE246 /'
