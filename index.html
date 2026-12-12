@@ -1,4 +1,4 @@
-<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Racines &amp; Héritage</title><meta name="racines-version" content="244"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; connect-src 'self' https://fyotpwtgmwdjptrssqcl.supabase.co; object-src 'none'; base-uri 'none'; form-action 'self'; frame-src 'none'; media-src 'self' data: blob:; worker-src 'none'"><style id="racines-css">
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Racines &amp; Héritage</title><meta name="racines-version" content="245"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; connect-src 'self' https://fyotpwtgmwdjptrssqcl.supabase.co; object-src 'none'; base-uri 'none'; form-action 'self'; frame-src 'none'; media-src 'self' data: blob:; worker-src 'none'"><style id="racines-css">
 /* ── dialog211guard ── */
 dialog:not([open]){display:none!important;visibility:hidden!important}#personal68:not([open]){display:none!important;visibility:hidden!important}#personal68[open]{visibility:visible}
 /* ── bloc ── */
@@ -3222,9 +3222,33 @@ function mf208Edge(x1,y1,x2,y2){const mid=y2-15,dx=x2-x1,r=Math.min(9,Math.abs(d
  const hidden=p=>!unlocked68&&!publicHistorical183(p);
  const life=p=>{if(!p||hidden(p))return '';const b=yr(p.birth),d=yr(p.death);if(!b&&!d)return p.dead?'décédé'+(p.sex==='F'?'e':''):'';return (b?(/^(abt|est|cal|vers|~)/i.test(p.birth)?'v. ':'')+b:'?')+' – '+(d||(p.dead?'?':''))};
  const placeName=v=>{const t=String(v||'').split(',')[0].trim();if(!t)return '';if(/^chambery$/i.test(t))return 'Chambéry';const small=new Set(['de','du','des','la','le','les','sur','en','et']);return t.toLowerCase().replace(/(^|[\s\-])([\p{L}'’]+)/gu,(m,s,w,o)=>o>0&&small.has(w)?s+w:s+w.charAt(0).toUpperCase()+w.slice(1))};
+ function ageLabel245(p){
+  const age=ageInfo(p);
+  if(!age||[p.birth,p.death].some(v=>['before','after'].includes(dateKind224(v))))return '';
+  if(age.exact&&age.n===0)return 'moins d’un an';
+  return (age.exact?'':'environ ')+age.n+(age.n===1?' an':' ans');
+ }
+ function when245(v){
+  const label=fdate(v);
+  return (/^(vers|avant|après|entre|du|le|en)\s/i.test(label)?'':/^\d{1,2}[\s./-]/.test(label)?'le ':'en ')+label;
+ }
+ function kin245(id,other){
+  const a=parents(id),b=parents(other.id),shared=a.filter(x=>b.includes(x));
+  if(a.length!==2||b.length!==2||shared.length!==1)return '';
+  const side=get(shared[0])?.sex;
+  return (other.sex==='F'?'demi-sœur':other.sex==='M'?'demi-frère':'un seul parent commun')+(side==='F'?' · côté maternel':side==='M'?' · côté paternel':'');
+ }
+ function marriages245(raw){
+  const ids=new Set();let family='';
+  for(const line of String(raw||'').split(/\r?\n/)){
+   if(/^0 /.test(line))family=line.match(/^0 (@[^@]+@) FAM\s*$/)?.[1]||'';
+   if(family&&/^1 MARR(?: Y)?\s*$/i.test(line))ids.add(family);
+  }
+  return ids;
+ }
  const home=()=>(typeof voiceHome!=='undefined'&&get(voiceHome))?voiceHome:(get('@I3@')?'@I3@':db.p[0]?.id);
  const slug=id=>String(id).replace(/@/g,'');
- const unslug=s=>{s=decodeURIComponent(String(s||''));return s.startsWith('@')?s:'@'+s+'@'};
+ const unslug=s=>{try{s=decodeURIComponent(String(s||''));return s.startsWith('@')?s:'@'+s+'@'}catch{return ''}};
  const link=id=>location.origin+location.pathname+'#/personne/'+encodeURIComponent(slug(id));
  function icon(k){const p={tree:'<circle cx="12" cy="18" r="2.5"/><circle cx="6" cy="6" r="2.5"/><circle cx="18" cy="6" r="2.5"/><path d="M12 15.5V12 M6 8.5V12h12V8.5"/>',logo:'<path d="M12 21V11 M12 11c0-4-3-6-6-6 M12 11c0-4 3-6 6-6 M12 14c-2 0-5-1-6-4 M12 14c2 0 5-1 6-4 M8 21h8"/>',search:'<circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4 4"/>',mic:'<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0 M12 17.5V21"/>',book:'<path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z M4 20.5A2.5 2.5 0 0 0 6.5 23H20"/>',user:'<circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/>',clip:'<path d="M20 11.5l-8.2 8.2a5 5 0 0 1-7.1-7.1l8.5-8.5a3.3 3.3 0 0 1 4.7 4.7l-8.5 8.5a1.7 1.7 0 0 1-2.4-2.4l7.8-7.8"/>',more:'<circle cx="5" cy="12" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="19" cy="12" r="1.5"/>'}[k]||'';return `<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">${p}</svg>`}
  function families(){const m=new Map();for(const p of db.p){if(!p.name||placeholder(p))continue;const s=sur(p);if(!s||/^inconnu$/i.test(s)||s.length<2)continue;const k=s.toUpperCase();const o=m.get(k)||{key:k,label:title(s),people:[],min:0,max:0};o.people.push(p);const b=yr(p.birth);if(b&&!hidden(p)){o.min=o.min?Math.min(o.min,b):b;o.max=Math.max(o.max,b)}m.set(k,o)}return [...m.values()].sort((a,b)=>b.people.length-a.people.length||a.label.localeCompare(b.label,'fr'))}
@@ -3242,10 +3266,10 @@ function mf208Edge(x1,y1,x2,y2){const mid=y2-15,dx=x2-x1,r=Math.min(9,Math.abs(d
   const pp=typeof p80person==='function'?p80person():null;
   const fr=x=>Number(x).toLocaleString('fr-FR');
   const lede=n?`${fr(n)} ancêtres et cousins${oldest?`, de ${E(full(oldest.p))}, né${oldest.p.sex==='F'?'e':''} en ${oldest.b},`:''} jusqu’à aujourd’hui.${top.length?` Remontez les lignées ${top.map(f=>E(f.label)).join(', ').replace(/, ([^,]*)$/,' et $1')}.`:''}`:'Chargement de l’arbre…';
-  const portrait=pp?(()=>{const ps=parents(pp.id).map(get).filter(Boolean),sib=siblings(pp.id).length;const b=yr(pp.birth),d=yr(pp.death);
-   const born=pp.place?`Né${pp.sex==='F'?'e':''} à ${E(placeName(pp.place))}`:(b?`Né${pp.sex==='F'?'e':''} en ${b}`:'');
-   const of=ps.length?`${sib?`l’un${pp.sex==='F'?'e':''} des ${sib+1} enfants connus`:`enfant`} de ${ps.map(x=>E(full(x))).join(' et de ')}`:'';
-   return `<button type="button" class="h230portrait" onclick="fiche230('${A(pp.id)}')"><span class="h230eyebrow">Le portrait du jour</span><span class="h230pname">${E(full(pp))}</span><span class="h230pdates">${E([fdate(pp.birth),fdate(pp.death)].filter(Boolean).join(' – '))}${b&&d&&d>=b?' · '+(d-b)+' ans':''}</span><span class="h230ptext">${[born,of].filter(Boolean).join(', ')}${born||of?'.':''}${pp.deathplace?` Décès à ${E(placeName(pp.deathplace))}.`:''}</span><span class="h230plink">Lire sa fiche</span></button>`})():'';
+  const portrait=pp?(()=>{const ps=parents(pp.id).map(get).filter(Boolean);const b=yr(pp.birth),age=ageLabel245(pp);
+   const born=pp.place?`Né${pp.sex==='F'?'e':''} à ${E(placeName(pp.place))}`:(b?`Né${pp.sex==='F'?'e':''} ${E(when245(pp.birth))}`:'');
+   const of=ps.length?`enfant de ${ps.map(x=>E(full(x))).join(' et de ')}`:'';
+   return `<button type="button" class="h230portrait" onclick="fiche230('${A(pp.id)}')"><span class="h230eyebrow">Le portrait du jour</span><span class="h230pname">${E(full(pp))}</span><span class="h230pdates">${E([fdate(pp.birth),fdate(pp.death)].filter(Boolean).join(' – '))}${age?' · '+age:''}</span><span class="h230ptext">${[born,of].filter(Boolean).join(', ')}${born||of?'.':''}${pp.deathplace?` Décès à ${E(placeName(pp.deathplace))}.`:''}</span><span class="h230plink">Lire sa fiche</span></button>`})():'';
   return `<div class="h230">${header()}<div class="h230main" role="main">
   <section class="h230wrap h230hero"><div class="h230herotext"><p class="h230eyebrow">Généalogie familiale · Savoie</p>
   <h1 id="home65-title">Quatre siècles de familles savoyardes, de la Maurienne à Chambéry</h1><p class="h230lede">${lede}</p>
@@ -3286,33 +3310,40 @@ function mf208Edge(x1,y1,x2,y2){const mid=y2-15,dx=x2-x1,r=Math.min(9,Math.abs(d
   const priv=hidden(p),s=sur(p),sosa=sosaOf(id),rel=relation(sosa,p);
   const ps=parents(id).map(get).filter(Boolean),fam=db.f.filter(f=>f.parents.includes(id));
   const unions=typeof marriage58==='function'?marriage58(db.raw):new Map();
+  const married=marriages245(db.raw);
   const partners=fam.map(f=>({f,p:get(f.parents.find(x=>x!==id)),date:unions.get(f.id)||(db.marriages&&db.marriages[f.id])||''})).filter(x=>x.p);
   const children=[...new Set(fam.flatMap(f=>f.children))].map(get).filter(x=>x&&!placeholder(x)).sort((a,b)=>(yr(a.birth)||9999)-(yr(b.birth)||9999));
   const sibs=siblings(id).map(get).filter(x=>x&&!placeholder(x)).sort((a,b)=>(yr(a.birth)||9999)-(yr(b.birth)||9999));
-  const b=yr(p.birth),d=yr(p.death),age=b&&d&&d>=b?d-b:0;
+  const b=yr(p.birth),d=yr(p.death),age=ageLabel245(p);
   const crumbs=`<nav class="h230crumbs" aria-label="Fil d’Ariane"><button type="button" onclick="go('Accueil')">Accueil</button> › <button type="button" onclick="go('Les familles')">Les familles</button>${s?` › <button type="button" onclick="family230('${A(s.toUpperCase())}')">${E(title(s))}</button>`:''} › <span aria-current="page">${E(full(p))}</span></nav>`;
   const actions=`<div class="h230actions"><button type="button" class="h230primary" onclick="showPerson54('${A(id)}')">Voir dans l’arbre</button><button type="button" class="h230secondary" onclick="copy230('${A(id)}',this)">Copier le lien</button>${!priv&&typeof print227Open==='function'?`<button type="button" class="h230secondary" onclick="print227Open('${A(id)}')">Imprimer son ascendance</button>`:''}${unlocked68?`<button type="button" class="h230secondary" onclick="edit('${A(id)}')">Modifier</button>`:''}</div>`;
   const head=`<div class="h230fichehead"><div><p class="h230eyebrow">${E([s?'Famille '+title(s):'',rel].filter(Boolean).join(' · '))}</p><h1>${E(given(p)?title(given(p))+' ':'')}<span>${E((s||personName67(p.name)).toUpperCase())}</span></h1>
-   ${priv?`<p class="h230sub">Informations privées : les dates et les lieux ne sont pas publiés.</p>`:`<p class="h230sub">${E(life(p)||'Dates inconnues')}${age?' · '+age+' ans':''}</p><div class="h230tags">${p.place?`<span class="h230tag h230blue">Né${ee(p)} à ${E(placeName(p.place))}</span>`:''}${p.deathplace?`<span class="h230tag h230gold">Décédé${ee(p)} à ${E(placeName(p.deathplace))}</span>`:''}${sosa>1?`<span class="h230tag">Sosa n° ${sosa}</span>`:''}${p.job?`<span class="h230tag">${E(title(p.job))}</span>`:''}</div>`}</div>${actions}</div>`;
+   ${priv?`<p class="h230sub">Informations privées : les dates et les lieux ne sont pas publiés.</p>`:`<p class="h230sub">${E(life(p)||'Dates inconnues')}${age?' · '+age:''}</p><div class="h230tags">${p.place?`<span class="h230tag h230blue">Né${ee(p)} à ${E(placeName(p.place))}</span>`:''}${p.deathplace?`<span class="h230tag h230gold">Décédé${ee(p)} à ${E(placeName(p.deathplace))}</span>`:''}${sosa>1?`<span class="h230tag">Sosa n° ${sosa}</span>`:''}${p.job?`<span class="h230tag">${E(title(p.job))}</span>`:''}</div>`}</div>${actions}</div>`;
   let story='',events='';
   if(!priv){
    const parts=[];const name1=full(p);
-   if(b)parts.push(`${E(name1)} naît ${/^\d{1,2}\s/.test(fdate(p.birth))?'le ':'en '}${E(fdate(p.birth)).replace(/^vers /,'vers ')}${p.place?' à '+E(placeName(p.place)):''}.`);
+   if(b)parts.push(`${E(name1)} naît ${E(when245(p.birth))}${p.place?' à '+E(placeName(p.place)):''}.`);
    else parts.push(`${E(name1)} est né${ee(p)}${p.place?' à '+E(placeName(p.place)):''} à une date encore inconnue.`);
-   if(ps.length)parts.push(sibs.length?`${pron(p)} est l’un${ee(p)} des ${sibs.length+1} enfants connus de ${ps.map(x=>E(full(x))).join(' et de ')}.`:`${pron(p)} est l’enfant de ${ps.map(x=>E(full(x))).join(' et de ')}.`);
-   for(const u of partners){const kidsN=u.f.children.map(get).filter(x=>x&&!placeholder(x)).length;parts.push(`${pron(p)} épouse ${E(full(u.p))}${u.date?' '+(/^\d/.test(fdate(u.date))&&/^\d{1,2}\s/.test(fdate(u.date))?'le ':'en ')+E(fdate(u.date)):''}${kidsN?`, avec qui ${p.sex==='F'?'elle':'il'} a ${kidsN===1?'un enfant':kidsN+' enfants'}`:''}.`)}
+   if(ps.length)parts.push(`${pron(p)} est l’enfant de ${ps.map(x=>E(full(x))).join(' et de ')}.`);
+   for(const u of partners){
+    const count=new Set(u.f.children.filter(x=>get(x)&&!placeholder(get(x)))).size;
+    const who=E(full(u.p));
+    if(u.date||married.has(u.f.id))parts.push(`${pron(p)} épouse ${who}${u.date?' '+E(when245(u.date)):' à une date inconnue'}.`);
+    else if(!count)parts.push(`Une union avec ${who} est renseignée.`);
+    if(count)parts.push(`Avec ${who}, ${pron(p).toLowerCase()} a ${count===1?'un enfant':count+' enfants'}.`);
+   }
    if(p.job)parts.push(`Profession : ${E(p.job.toLowerCase())}.`);
-   if(d)parts.push(`${pron(p)} meurt ${/^\d{1,2}\s/.test(fdate(p.death))?'le ':'en '}${E(fdate(p.death))}${p.deathplace?' à '+E(placeName(p.deathplace)):''}${age?`, à ${age} ans`:''}.`);
+   if(d)parts.push(`${pron(p)} meurt ${E(when245(p.death))}${p.deathplace?' à '+E(placeName(p.deathplace)):''}${age?`, à ${age}`:''}.`);
    story=`<section><h2>Sa vie</h2><p class="h230story">${parts.join(' ')}</p></section>`;
    const ev=[];ev.push({t:b?fdate(p.birth):'Date à retrouver',d:'Naissance'+(p.place?' à '+placeName(p.place):''),k:b?1:0});
-   for(const u of partners)ev.push({t:u.date?fdate(u.date):'Date à retrouver',d:'Mariage avec '+full(u.p),k:u.date?1:0});
-   if(p.dead||d)ev.push({t:d?fdate(p.death):'Date à retrouver',d:'Décès'+(p.deathplace?' à '+placeName(p.deathplace):'')+(age?', à '+age+' ans':''),k:d?1:0});
+   for(const u of partners)if(u.date||married.has(u.f.id))ev.push({t:u.date?fdate(u.date):'Date à retrouver',d:'Mariage avec '+full(u.p),k:u.date?1:0});
+   if(p.dead||d)ev.push({t:d?fdate(p.death):'Date à retrouver',d:'Décès'+(p.deathplace?' à '+placeName(p.deathplace):'')+(age?', à '+age:''),k:d?1:0});
    events=`<section><h2>Repères</h2><ol class="h230time">${ev.map(e=>`<li class="${e.k?'':'h230unk'}"><strong>${E(e.t)}</strong><span>${E(e.d)}</span></li>`).join('')}</ol></section>`;
   }
-  const sources=`<section><h2>Sources</h2><div class="h230sources"><p>${priv?'Les documents concernant les personnes vivantes ne sont pas publiés.':'Aucun acte rattaché pour l’instant.'+(b&&p.place?` L’acte de naissance se trouve dans les registres de ${E(placeName(p.place))} pour ${b}.`:'')}</p><div class="h230btns"><button type="button" class="h230primary" onclick="contact230Open('${A(id)}','document')">Partager un acte ou une photo</button><button type="button" class="h230linkbtn" onclick="contact230Open('${A(id)}','erreur')">Signaler une erreur sur cette fiche</button></div></div></section>`;
+  const sources=`<section><h2>Sources</h2><div class="h230sources"><p>${priv?'Les documents concernant les personnes vivantes ne sont pas publiés.':'Aucun acte vérifié à afficher ici.'+(b&&p.place?` Piste de recherche : consulter les registres de ${E(placeName(p.place))} (naissance indiquée ${E(when245(p.birth))}).`:'')}</p><div class="h230btns"><button type="button" class="h230primary" onclick="contact230Open('${A(id)}','document')">Partager un acte ou une photo</button><button type="button" class="h230linkbtn" onclick="contact230Open('${A(id)}','erreur')">Signaler une erreur sur cette fiche</button></div></div></section>`;
   const box=(t,list)=>list?`<section class="h230box"><h2>${t}</h2><ul class="h230kin">${list}</ul></section>`:'';
   const sibShow=sibs.slice(0,6);
-  const aside=`<div class="h230aside" role="complementary" aria-label="Famille proche">${box('Parents',ps.map(x=>personLink(x,x.sex==='F'?'mère':x.sex==='M'?'père':'')).join(''))}${box(partners.length>1?'Conjoints':(p.sex==='M'?'Épouse':p.sex==='F'?'Époux':'Conjoint'),partners.map(u=>personLink(u.p,u.date?'mariage '+fdate(u.date):'')).join(''))}${box('Enfants ('+children.length+')',children.map(x=>personLink(x)).join(''))}${sibs.length?`<section class="h230box"><h2>Frères et sœurs (${sibs.length})</h2><ul class="h230kin">${sibShow.map(x=>personLink(x)).join('')}</ul>${sibs.length>6?`<details class="h230moresibs"><summary>Voir les ${sibs.length-6} autres</summary><ul class="h230kin">${sibs.slice(6).map(x=>personLink(x)).join('')}</ul></details>`:''}</section>`:''}</div>`;
+  const aside=`<div class="h230aside" role="complementary" aria-label="Famille proche">${box('Parents',ps.map(x=>personLink(x,x.sex==='F'?'mère':x.sex==='M'?'père':'')).join(''))}${box('Unions et parents des enfants',partners.map(u=>personLink(u.p,u.date?'mariage '+fdate(u.date):'')).join(''))}${box('Enfants ('+children.length+')',children.map(x=>personLink(x)).join(''))}${sibs.length?`<section class="h230box"><h2>Frères et sœurs (${sibs.length})</h2><ul class="h230kin">${sibShow.map(x=>personLink(x,kin245(id,x))).join('')}</ul>${sibs.length>6?`<details class="h230moresibs"><summary>Voir les ${sibs.length-6} autres</summary><ul class="h230kin">${sibs.slice(6).map(x=>personLink(x,kin245(id,x))).join('')}</ul></details>`:''}</section>`:''}</div>`;
   return crumbs+head+`<div class="h230fichebody"><div class="h230fichemain">${story}${events}${sources}</div>${aside}</div>`;
  }
  window.fiche230=function(id,opt={}){
@@ -3354,10 +3385,10 @@ function mf208Edge(x1,y1,x2,y2){const mid=y2-15,dx=x2-x1,r=Math.min(9,Math.abs(d
  familyView=function(id){return fiche230(id)};
  window.familyView230Classic=oldFamily;
  function route(){const m=location.hash.match(/^#\/personne\/([^/?#]+)/);if(!m){if(view==='Fiche'){view=prevView&&prevView!=='Fiche'?prevView:'Accueil';document.body.classList.remove('page230');render()}return false}
-  const id=unslug(m[1]);if(get(id)){if(!(view==='Fiche'&&ficheId===id))fiche230(id,{push:false});return true}return 'wait'}
+  const id=unslug(m[1]);if(get(id)){if(!(view==='Fiche'&&ficheId===id))fiche230(id,{push:false});return true}if(!unlocked68&&publicLoad145!=='ready')return 'wait';if(view!=='Fiche')prevView=view;ficheId='';view='Fiche';document.title=baseTitle;render();return true}
  window.addEventListener('popstate',route);
  window.addEventListener('hashchange',route);
- (function wait(n){const r=route();if(r==='wait'&&n<80)setTimeout(()=>wait(n+1),250)})(0);
+ route();window.addEventListener('racines-public-ready144',e=>{if(e.detail&&/^#\/personne\//.test(location.hash))route()});
  // ---------- contact
  const dlg=document.createElement('dialog');dlg.id='contact230';dlg.setAttribute('aria-labelledby','contact230title');document.body.append(dlg);
  dlg.addEventListener('close',()=>dlg.replaceChildren());
