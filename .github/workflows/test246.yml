@@ -1,0 +1,24 @@
+name: Affichage de l'arbre V246
+on:
+  push:
+    branches: [codex/controle-v246]
+permissions:
+  contents: read
+jobs:
+  arbre:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: node tests/regression.cjs
+      - run: node tests/tree.cjs
+      - if: always()
+        run: |
+          sed -i "s/let out=\[\];try{/go('Arbre');return;let out=[];try{/" tests/tree.cjs
+          sed -i '/^for(const w/,$d' tests/tree.cjs
+          echo "fs.writeFileSync('apercu.html',html)" >> tests/tree.cjs
+          node tests/tree.cjs
+          google-chrome --headless --disable-gpu --disable-background-networking --host-resolver-rules="MAP * ~NOTFOUND" --window-size=1366,768 --virtual-time-budget=1600 --screenshot=desktop.png file://$PWD/apercu.html
+          base64 -w 8000 desktop.png | sed 's/^/IMAGE246 /'
