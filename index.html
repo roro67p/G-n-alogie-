@@ -1815,13 +1815,15 @@ const nav105Link=new URL(location.href).searchParams.get('fiche');
    if(!Number.isInteger(n)||n<=0)throw Error('Version absente');return n;
   }finally{clearTimeout(timer)}
  }
- async function verify(){
+ let lastFullCheck245=0;
+ async function verify(manual=false){
   const manifest=new URL('version.json',location.href);manifest.searchParams.set('_check',String(Date.now()));
   let announced=null;try{announced=await readVersion(manifest)}catch(e){}
+  if(!manual&&!pending&&announced===current&&Date.now()-lastFullCheck245<900000)return {waiting:false,announced,actual:current};
   const candidate=new URL('index.html',location.href);candidate.search=location.search;candidate.hash=location.hash;
   candidate.searchParams.set('v',String(Math.max(current,announced||current)));
   candidate.searchParams.set('_refresh',String(Date.now()));
-  const actual=await readVersion(candidate,true);
+  const actual=await readVersion(candidate,true);lastFullCheck245=Date.now();
   if(announced!==null&&actual<announced)return {waiting:true,announced,actual};
   if(actual>current&&String(actual)!==candidate.searchParams.get('v')){
    candidate.searchParams.set('v',String(actual));
@@ -1856,7 +1858,7 @@ const nav105Link=new URL(location.href).searchParams.get('fiche');
   checking=true;last=Date.now();button.disabled=true;
   if(manual)button.textContent='Vérification…';
   try{
-   const result=await verify();
+   const result=await verify(manual);
    if(result.waiting){pending=0;readyUrl=null;closeNotice();button.textContent='Publication V'+result.announced+' en cours';if(manual)alert('La V'+result.announced+' est annoncée, mais la nouvelle page n’est pas encore disponible. Le site vérifiera à nouveau automatiquement.');return}
    if(result.actual>current){pending=result.actual;readyUrl=result.url;button.textContent='Mise à jour V'+pending;if(manual)show()}
    else{pending=0;readyUrl=null;closeNotice();button.textContent='Vérifier les mises à jour';if(manual)alert(result.actual===current?'Ton site est à jour (V'+current+').':'Le serveur renvoie une ancienne version. Réessaie plus tard.')}
@@ -1905,7 +1907,13 @@ async function request(path,opts={}){const requestEpoch198=epoch,requestSession1
 async function run(fn){if(busy)return;busy=true;dialog.querySelectorAll('button').forEach(b=>b.disabled=true);try{const msg=await fn();if(dialog.open)draw(msg)}catch(e){if(dialog.open)draw(e.message||'Connexion impossible.')}finally{busy=false}}
 function login(){const email=document.getElementById('c113email').value,password=document.getElementById('c113pass').value;document.getElementById('c113pass').value='';run(async()=>{const result=await request('/auth/v1/token?grant_type=password',{method:'POST',body:JSON.stringify({email,password})});if(result.user?.id!==owner)throw Error('Ce compte ne correspond pas au propriétaire autorisé.');if(!dialog.open)return 'Connexion annulée.';acceptSession126(result);try{const rows=await request(table+'?owner_id=eq.'+owner+'&select=payload,revision,updated_at');if(!dialog.open)throw Error('Connexion annulée.');remote=rows[0]||null;if(!remote)throw Error('Sauvegarde privée absente : aucune modification autorisée.');validate57(remote.payload);let local=null;try{local=validate57(JSON.parse(localStorage.getItem('racines-v1')))}catch{}const rh=await fingerprint(remote.payload),lh=local?await fingerprint(local):null,base=remembered();if(!dialog.open)throw Error('Connexion annulée.');if(local&&lh!==rh&&base!==lh&&base!==rh)throw Error('Sauvegarde locale différente : conservez votre export JSON. Aucun arbre remplacé.');const chosen=local&&lh!==rh&&base===rh?local:remote.payload;const next=JSON.stringify(chosen);backup111Write(next,local?JSON.stringify(local):next);db=JSON.parse(next);backup111Baseline=next;lookup86=undefined;private138=true;state68(true);mark(rh);preference(true);auto=true;confirm122(remote.payload,remote.updated_at);status(lh!==rh&&chosen===local?'Modification locale en attente de synchronisation':'Arbre synchronisé · '+db.p.length+' personnes');return notice}catch(err){session=null;remote=null;cacheSession126(null);if(private138)state68(false);throw err}})}
 const table='/rest/v1/racines_private_backup';
-async function check(){if(!session||!unlocked68)throw Error('Connexion requise.');if(session.expires_at<Date.now()/1000+90)await refresh126(session.refresh_token);const rows=await request(table+'?owner_id=eq.'+owner+'&select=payload,revision,updated_at');remote=rows[0]||null;if(remote)validate57(remote.payload);return remote}
+async function check(light=false){if(!session||!unlocked68)throw Error('Connexion requise.');if(session.expires_at<Date.now()/1000+90)await refresh126(session.refresh_token);
+ if(light&&remote?.revision&&remote.payload){
+  const meta=await request(table+'?owner_id=eq.'+owner+'&select=revision,updated_at');
+  if(!meta?.length){remote=null;return null}
+  if(meta[0].revision===remote.revision&&meta[0].updated_at===remote.updated_at)return remote;
+ }
+ const rows=await request(table+'?owner_id=eq.'+owner+'&select=payload,revision,updated_at');remote=rows[0]||null;if(remote)validate57(remote.payload);return remote}
 async function send(){if(auto)stop('Synchronisation suspendue pour sauvegarde manuelle.');if(!session)throw Error('Connexion requise.');const snapshot=validate57(JSON.parse(JSON.stringify(db)));await check();if(!session||!dialog.open||!unlocked68)throw Error('Opération annulée.');if(!await ui215Confirm('Envoyer '+snapshot.p.length+' personnes vers votre sauvegarde privée Supabase ? '+(remote?'La sauvegarde distante de '+remote.payload.p.length+' personnes sera remplacée.':'Première sauvegarde.')))return 'Envoi annulé.';const rev=crypto.randomUUID(),body={owner_id:owner,payload:snapshot,revision:rev,updated_at:new Date().toISOString()};const rows=await request(table+(remote?'?owner_id=eq.'+owner+'&revision=eq.'+remote.revision:''),{method:remote?'PATCH':'POST',headers:{Prefer:'return=representation'},body:JSON.stringify(body)});if(!rows?.length||rows[0].revision!==rev)throw Error('Conflit de sauvegarde. Aucune confirmation : vérifiez la version distante.');const sentHash=await fingerprint(snapshot),returnedHash=await fingerprint(validate57(rows[0].payload));if(!session||!unlocked68)throw Error('Session terminée : vérifiez la sauvegarde après reconnexion.');if(sentHash!==returnedHash)throw Error('Sauvegarde distante non confirmée : contenu différent.');remote=rows[0];mark(sentHash);confirm122(snapshot,remote.updated_at);status('Sauvegarde manuelle confirmée · '+snapshot.p.length+' personnes');return notice}
 async function load(){if(auto)stop('Synchronisation suspendue pour restauration manuelle.');await check();if(!remote)return 'Aucune sauvegarde distante.';if(!session||!dialog.open||!unlocked68)throw Error('Opération annulée.');if(!await ui215Confirm('Restaurer '+remote.payload.p.length+' personnes depuis Supabase à la place des '+db.p.length+' personnes locales ? La version locale précédente sera conservée.'))return 'Restauration annulée.';const restored=remote.payload,updated=remote.updated_at,rh=await fingerprint(restored);if(!session||!dialog.open||!unlocked68)throw Error('Opération annulée.');if(!apply57(restored))throw Error('Restauration locale non confirmée.');mark(rh);confirm122(restored,updated);status('Sauvegarde manuelle confirmée · arbre restauré sur cet appareil');return notice}
 
@@ -1923,7 +1931,7 @@ async function sync114(){
  busy=true;const e=epoch;const active=()=>auto&&epoch===e&&session&&unlocked68;
  try{
   const snapshot=validate57(JSON.parse(JSON.stringify(db))),lh=await fingerprint(snapshot);
-  await check();if(!active())return;
+  await check(true);if(!active())return;
   if(!remote){stop('Sauvegarde distante absente : vérification manuelle nécessaire.');return}
   const rh=await fingerprint(remote.payload);
   if(!active()||lh!==await fingerprint(db))return;
@@ -1936,12 +1944,12 @@ async function sync114(){
    const rows=await request(table+'?owner_id=eq.'+owner+'&revision=eq.'+remote.revision,{method:'PATCH',headers:{Prefer:'return=representation'},body:JSON.stringify({payload:snapshot,revision:rev,updated_at:new Date().toISOString()})});
    if(!active())return;
    if(!rows?.length||rows[0].revision!==rev){stop('Conflit distant : vérification manuelle nécessaire.');return}
-   const returnedHash=await fingerprint(validate57(rows[0].payload));if(!active())return;if(returnedHash!==lh){stop('Sauvegarde distante non confirmée : contenu différent.');return}mark(lh);confirm122(snapshot,rows[0].updated_at);status('Sauvegardé automatiquement · '+snapshot.p.length+' personnes');
+   const returnedHash=await fingerprint(validate57(rows[0].payload));if(!active())return;if(returnedHash!==lh){stop('Sauvegarde distante non confirmée : contenu différent.');return}remote=rows[0];mark(lh);confirm122(snapshot,rows[0].updated_at);status('Sauvegardé automatiquement · '+snapshot.p.length+' personnes');
   }else{
    if(!safeRemoval141(snapshot,remote.payload)){stop('Nombre de personnes distant en baisse : restauration manuelle requise.');return}
    const blocked126=()=>[...document.querySelectorAll('dialog[open]')].some(d=>d.id!=='personal68'||!['quality','dashboard168'].includes(adminSection69))||document.querySelector('input:focus,textarea:focus,select:focus,[contenteditable=true]:focus');
    if(!active()||document.visibilityState!=='visible'||blocked126()||lh!==await fingerprint(db)||!active()||blocked126()){if(active())status('Nouvelle sauvegarde distante · réception en attente de fermeture des fenêtres de modification');return;}
-   if(!apply57(remote.payload)){stop('Restauration locale non confirmée.');return}
+   if(!apply57(JSON.parse(JSON.stringify(remote.payload)))){stop('Restauration locale non confirmée.');return}
    mark(rh);confirm122(db,remote.updated_at);if(document.getElementById('personal68')?.open&&['quality','dashboard168'].includes(adminSection69))adminRender69();status('Arbre synchronisé · '+db.p.length+' personnes');
   }
  }catch(err){if(active())status('En attente de connexion · nouvel essai automatique : '+(err.message||'connexion indisponible'))}finally{busy=false}
