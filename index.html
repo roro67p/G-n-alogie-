@@ -1,4 +1,4 @@
-<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Racines &amp; Héritage</title><meta name="racines-version" content="245"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; connect-src 'self' https://fyotpwtgmwdjptrssqcl.supabase.co; object-src 'none'; base-uri 'none'; form-action 'self'; frame-src 'none'; media-src 'self' data: blob:; worker-src 'none'"><style id="racines-css">
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Racines &amp; Héritage</title><meta name="description" content="Explorez les familles de Savoie, de la Maurienne à Chambéry, à travers les générations."><meta name="racines-version" content="245"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; connect-src 'self' https://fyotpwtgmwdjptrssqcl.supabase.co; object-src 'none'; base-uri 'none'; form-action 'self'; frame-src 'none'; media-src 'self' data: blob:; worker-src 'none'"><style id="racines-css">
 /* ── dialog211guard ── */
 dialog:not([open]){display:none!important;visibility:hidden!important}#personal68:not([open]){display:none!important;visibility:hidden!important}#personal68[open]{visibility:visible}
 /* ── bloc ── */
@@ -980,6 +980,16 @@ html body .mobileBottom button.active .nb237i{background:#c9a463;color:#1d3654;b
 html body .mobileBottom button.active .nb237i svg{stroke-width:2.2}
 html body .mobileBottom button:active .nb237i{background:#ffffff1a}
 .genLabel{position:absolute;left:4px;width:70px;font-size:10px;line-height:1.2;text-align:center;color:#64748b;background:#f1f5f9;border-radius:8px;padding:3px 2px;pointer-events:none;z-index:0}.quickplus{width:23px;padding:0!important;font-size:13px;line-height:1}.treeOpts{position:relative}.treeOpts summary{cursor:pointer;list-style:none;border:1px solid #aebfd2;background:#fff;color:#2b4a6b;border-radius:8px;padding:6px 10px;font-size:14px}.treeOpts summary::-webkit-details-marker{display:none}.treeOptsBody{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}.mfanchor span{display:block;text-align:center;font-size:11px;font-weight:600;color:#a65d88;background:#fff;border:1px dashed #c9a0b6;border-radius:14px;padding:5px 4px;line-height:1.2}#main .treeCanvas .premium-root>.person span{color:#fff!important}</style><style id="modern244">
+@media screen{
+ .h230 .h230kin button,.h230 .h230story,.h230 .h230sources,.h230 .h230pname,.h230 .h230crumbs button,.h230 .h230people strong{overflow-wrap:anywhere;min-width:0}
+ .h230 .h230kin button,.h230 .h230people button{width:100%;text-align:left}
+ .h230 .h230actions,.h230 .h230btns{flex-wrap:wrap}
+ .h230 .h230fichemain,.h230 .h230aside,.h230 .h230herotext,.h230 .h230portrait{min-width:0}
+ @media(max-width:600px){
+  .h230 .h230kin button,.h230 .h230actions button,.h230 .h230btns button,.h230 .h230people button{min-height:44px}
+  .h230 .h230actions button,.h230 .h230btns button{white-space:normal;max-width:100%}
+ }
+}
 /* V244 — couche visuelle, sans changement de logique ni de navigation */
 :root{--rh-ink:#193653;--rh-blue:#275b8c;--rh-paper:#f2f6fa;--rh-border:#dce5ef;--rh-shadow:0 6px 22px #1936530b}
 @media screen{
@@ -3297,7 +3307,7 @@ function mf208Edge(x1,y1,x2,y2){const mid=y2-15,dx=x2-x1,r=Math.min(9,Math.abs(d
    const born=pp.place?`Né${pp.sex==='F'?'e':''} à ${E(placeName(pp.place))}`:(b?`Né${pp.sex==='F'?'e':''} ${E(when245(pp.birth))}`:'');
    const of=ps.length?`enfant de ${ps.map(x=>E(full(x))).join(' et de ')}`:'';
    return `<button type="button" class="h230portrait" onclick="fiche230('${A(pp.id)}')"><span class="h230eyebrow">Le portrait du jour</span><span class="h230pname">${E(full(pp))}</span><span class="h230pdates">${E([fdate(pp.birth),fdate(pp.death)].filter(Boolean).join(' – '))}${age?' · '+age:''}</span><span class="h230ptext">${[born,of].filter(Boolean).join(', ')}${born||of?'.':''}${pp.deathplace?` Décès à ${E(placeName(pp.deathplace))}.`:''}</span><span class="h230plink">Lire sa fiche</span></button>`})():'';
-  return `<div class="h230">${header()}<div class="h230main" role="main">
+  return `<div class="h230">${header()}<div class="h230main">
   <section class="h230wrap h230hero"><div class="h230herotext"><p class="h230eyebrow">Généalogie familiale · Savoie</p>
   <h1 id="home65-title">Quatre siècles de familles savoyardes, de la Maurienne à Chambéry</h1><p class="h230lede">${lede}</p>
   <div class="home65-engine"><form id="home65-search" role="search" class="h230search"><label class="home65-sr" for="home65-query">Rechercher dans l’arbre</label><div class="home65-field">${icon('search')}<input id="home65-query" type="search" placeholder="Un nom, un prénom, une année…" autocomplete="off"></div><button class="home65-submit" type="submit"><span>Chercher</span></button><button class="home65-mic" type="button" aria-label="Recherche vocale" title="Recherche vocale" aria-controls="voicePanel">${icon('mic')}</button></form><div id="home65-results" hidden></div></div>
@@ -3378,7 +3388,7 @@ function mf208Edge(x1,y1,x2,y2){const mid=y2-15,dx=x2-x1,r=Math.min(9,Math.abs(d
   if(view!=='Fiche')prevView=view;
   ficheId=id;
   if(view!=='Fiche'){view='Fiche'}
-  render();scrollTo(0,0);
+  render();document.getElementById("main").focus({preventScroll:true});scrollTo(0,0);
   const url='#/personne/'+encodeURIComponent(slug(id));
   if(opt.push!==false&&location.hash!==url)history.pushState({f230:id},'',url);
  };
@@ -3395,7 +3405,7 @@ function mf208Edge(x1,y1,x2,y2){const mid=y2-15,dx=x2-x1,r=Math.min(9,Math.abs(d
   try{renderNav152(view==='Fiche'?'Personnes':view)}catch(e){}
   if(!unlocked68&&publicLoad145!=='ready'){main.innerHTML=publicScreen145();return}
   main.classList.remove('mobileCompact');
-  main.innerHTML=`<div class="h230 h230page">${header()}<div class="h230wrap h230pagemain" role="main">${view==='Fiche'?fichePage(ficheId):familiesPage()}</div>${footer()}</div>`;
+  main.innerHTML=`<div class="h230 h230page">${header()}<div class="h230wrap h230pagemain">${view==='Fiche'?fichePage(ficheId):familiesPage()}</div>${footer()}</div>`;
   if(view==='Fiche'){const p=get(ficheId);if(p)document.title=full(p)+(life(p)&&!hidden(p)?' ('+life(p).replace(' – ','–')+')':'')+' – Racines & Héritage'}else document.title='Les familles – Racines & Héritage';
  };
  const oldGo=go;
