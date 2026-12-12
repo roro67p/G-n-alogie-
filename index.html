@@ -1263,6 +1263,7 @@ function branchPage(){
 }
 function validate57(n){if(!n||!Array.isArray(n.p)||!n.p.length||!Array.isArray(n.f)||!Array.isArray(n.notes))throw Error('Structure invalide');let ids=new Set();for(let p of n.p){if(!p||typeof p.id!=='string'||!/^@[A-Za-z0-9_-]+@$/.test(p.id)||ids.has(p.id))throw Error('Identifiant individuel invalide ou dupliqué');ids.add(p.id)}let fam=new Set();for(let f of n.f){if(!f||typeof f.id!=='string'||!/^@[A-Za-z0-9_-]+@$/.test(f.id)||fam.has(f.id)||!Array.isArray(f.parents)||!Array.isArray(f.children)||[...f.parents,...f.children].some(id=>!ids.has(id)))throw Error('Famille ou référence invalide');fam.add(f.id)}return n}
 function apply57(n,backup=true){if(!unlocked68){personal68();return false;}validateLinks246(n);let previous=JSON.stringify(db),next=JSON.stringify(n);try{backup111Write(next,previous);backup111Baseline=next}catch(e){alert('Stockage insuffisant. Exportez votre sauvegarde avant de réessayer. Aucune donnée active remplacée.');return false}db=n;lookup86=undefined;voiceHome=db.p.find(p=>p.id==='@I3@')?.id||db.p[0]?.id;root=voiceHome;mobileRoot=root;mobileFocus=root;mfOpen=new Set(['r','r0','r1']);mfSibs.clear();mfFamilies.clear();mfPos=null;collapsed.clear();go('Accueil');return true}
+// Validation commune des filiations avant remplacement de l’arbre ou fusion.
 function validateLinks246(n){
  validate57(n);
  const next=new Map(n.p.map(p=>[p.id,new Set()])),degree=new Map(n.p.map(p=>[p.id,0]));
@@ -1281,7 +1282,7 @@ function validateLinks246(n){
  if(queue.length!==n.p.length)throw Error('Cycle de filiation : une personne figure parmi ses propres ancêtres. Opération annulée.');
  return n;
 }
-function validateImport166(n){validateLinks246(n);const plain=x=>x!==null&&typeof x==='object'&&!Array.isArray(x);const fields=['name','sex','birth','death','place','deathplace','job','sourceNotes'];for(const p of n.p){if(!plain(p))throw Error('Fiche individuelle invalide');for(const k of fields)if(p[k]!=null&&typeof p[k]!=='string')throw Error('Champ individuel invalide : '+k);if(p.dead!=null&&typeof p.dead!=='boolean')throw Error('Indication de décès invalide')}for(const f of n.f){if(!plain(f)||new Set(f.parents).size!==f.parents.length||new Set(f.children).size!==f.children.length||f.parents.some(id=>f.children.includes(id)))throw Error('Lien familial incohérent')}for(const note of n.notes){if(!plain(note)||['title','body','photo'].some(k=>note[k]!=null&&typeof note[k]!=='string'))throw Error('Note invalide');if(note.photo&&!/^data:image\/(?:png|jpeg|jpg|gif|webp|avif|heic|heif|bmp|tiff);base64,[A-Za-z0-9+/=\s]+$/i.test(note.photo))throw Error('Photo de note non prise en charge')}if(n.raw!=null&&typeof n.raw!=='string')throw Error('GEDCOM source invalide');if(n.history136!=null&&!Array.isArray(n.history136))throw Error('Historique invalide');return n}
+function validateImport166(n){validateLinks246(n);const plain=x=>x!==null&&typeof x==='object'&&!Array.isArray(x);const fields=['name','sex','birth','death','place','deathplace','job','sourceNotes'];for(const p of n.p){if(!plain(p))throw Error('Fiche individuelle invalide');for(const k of fields)if(p[k]!=null&&typeof p[k]!=='string')throw Error('Champ individuel invalide : '+k);if(p.dead!=null&&typeof p.dead!=='boolean')throw Error('Indication de décès invalide')}for(const f of n.f){if(!plain(f))throw Error('Lien familial incohérent')}for(const note of n.notes){if(!plain(note)||['title','body','photo'].some(k=>note[k]!=null&&typeof note[k]!=='string'))throw Error('Note invalide');if(note.photo&&!/^data:image\/(?:png|jpeg|jpg|gif|webp|avif|heic|heif|bmp|tiff);base64,[A-Za-z0-9+/=\s]+$/i.test(note.photo))throw Error('Photo de note non prise en charge')}if(n.raw!=null&&typeof n.raw!=='string')throw Error('GEDCOM source invalide');if(n.history136!=null&&!Array.isArray(n.history136))throw Error('Historique invalide');return n}
 async function readImport166(file){if(!file||file.size>25*1024*1024)throw Error('Fichier trop volumineux (maximum 25 Mo)');return file.text()}
 async function importGed(el){if(!el.files[0])return;try{let next=validateImport166(parse(await readImport166(el.files[0])));if(!await ui215Confirm('Importer '+next.p.length+' personnes ? Les données locales seront remplacées.'))return;apply57(next)}catch(e){alert('GEDCOM non importé : '+e.message)}finally{el.value=''}}
 async function restore(el){if(!el.files[0])return;try{let n=validateImport166(JSON.parse(await readImport166(el.files[0])));if(await ui215Confirm('Restaurer '+n.p.length+' personnes ?'))apply57(n)}catch(e){alert('Sauvegarde invalide : '+e.message)}finally{el.value=''}}
@@ -1804,7 +1805,7 @@ const nav105Link=new URL(location.href).searchParams.get('fiche');
  button.type='button';button.textContent='Vérifier les mises à jour';button.id='racinesUpdate159';
  button.style.cssText='position:fixed;left:12px;bottom:12px;z-index:1100;background:#2b4a6b;color:white;border-radius:9px;padding:9px 12px;font-size:12px;max-width:calc(100vw - 24px);box-shadow:0 2px 8px #0002';
  button.onclick=()=>check(true);
- document.body.append(button);const vis224=()=>{button.toggleAttribute('data-pending',!!pending);button.style.display=(document.documentElement.classList.contains('edit68')||pending)?'':'none'};vis224();new MutationObserver(vis224).observe(document.documentElement,{attributes:true,attributeFilter:['class']});setInterval(vis224,2000);
+ document.body.append(button);const vis224=()=>{button.toggleAttribute('data-pending',!!pending);button.style.display=(document.documentElement.classList.contains('edit68')||pending)?'':'none'};vis224();new MutationObserver(vis224).observe(document.documentElement,{attributes:true,attributeFilter:['class']});
  function closeNotice(){notice?.remove();notice=null}
  async function readVersion(url,html=false){
   const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),12000);
@@ -1863,7 +1864,7 @@ const nav105Link=new URL(location.href).searchParams.get('fiche');
    if(result.actual>current){pending=result.actual;readyUrl=result.url;button.textContent='Mise à jour V'+pending;if(manual)show()}
    else{pending=0;readyUrl=null;closeNotice();button.textContent='Vérifier les mises à jour';if(manual)alert(result.actual===current?'Ton site est à jour (V'+current+').':'Le serveur renvoie une ancienne version. Réessaie plus tard.')}
   }catch(e){pending=0;readyUrl=null;closeNotice();button.textContent='Vérifier les mises à jour';if(manual)alert('Impossible de vérifier la publication. Réessaie plus tard.');console.warn('Racines : vérification de version',e)}
-  finally{checking=false;button.disabled=false}
+  finally{checking=false;button.disabled=false;vis224()}
  }
  window.addEventListener('pageshow',()=>check());window.addEventListener('focus',()=>check());window.addEventListener('online',()=>check());document.addEventListener('visibilitychange',()=>check());setInterval(()=>check(),60000);check();
 })();
@@ -2251,7 +2252,6 @@ const main=document.getElementById('main');let pending=false;const observer=new 
  function fields148(a,b){return uniq148([...Object.keys(a),...Object.keys(b)]).filter(k=>k!=='id')}
  function conflicts148(a,b){return fields148(a,b).filter(k=>filled148(a[k])&&filled148(b[k])&&!same148(a[k],b[k]))}
  function parentConflict148(a,b){return a.length&&b.length&&(!a.every(x=>b.includes(x))&&!b.every(x=>a.includes(x))||uniq148([...a,...b]).length>2)}
- function cycle148(data){const edges=new Map(),seen=new Set(),active=new Set();for(const f of data.f)for(const p of f.parents){if(!edges.has(p))edges.set(p,[]);edges.get(p).push(...f.children)}function dfs(id){if(active.has(id))return true;if(seen.has(id))return false;active.add(id);for(const c of edges.get(id)||[])if(dfs(c))return true;active.delete(id);seen.add(id);return false}return data.p.some(p=>dfs(p.id))}
  function plan148(data,keep,drop,choices={},parentChoice=''){
   if(keep===drop)throw Error('Choisissez deux fiches différentes.');
   const a=data.p.find(p=>p.id===keep),b=data.p.find(p=>p.id===drop);if(!a||!b)throw Error('Une fiche est introuvable.');
@@ -2274,7 +2274,6 @@ const main=document.getElementById('main');let pending=false;const observer=new 
   }
   next.p=next.p.filter(p=>p.id!==drop);
   validateLinks246(next);
-  if(cycle148(next))throw Error('Un cycle de filiation est présent : fusion bloquée.');
   const rr=relations148(next,keep);
   if(!uniq148([...ar.children,...br.children]).every(x=>rr.children.includes(x))||!uniq148([...ar.partners,...br.partners]).every(x=>rr.partners.includes(x)))throw Error('Un lien familial serait perdu.');
   if(rr.parents.length>2)throw Error('Plus de deux parents après fusion : vérifiez la filiation.');
@@ -3249,6 +3248,7 @@ function mf208Edge(x1,y1,x2,y2){const mid=y2-15,dx=x2-x1,r=Math.min(9,Math.abs(d
  const hidden=p=>!unlocked68&&!publicHistorical183(p);
  const life=p=>{if(!p||hidden(p))return '';const b=yr(p.birth),d=yr(p.death);if(!b&&!d)return p.dead?'décédé'+(p.sex==='F'?'e':''):'';return (b?(/^(abt|est|cal|vers|~)/i.test(p.birth)?'v. ':'')+b:'?')+' – '+(d||(p.dead?'?':''))};
  const placeName=v=>{const t=String(v||'').split(',')[0].trim();if(!t)return '';if(/^chambery$/i.test(t))return 'Chambéry';const small=new Set(['de','du','des','la','le','les','sur','en','et']);return t.toLowerCase().replace(/(^|[\s\-])([\p{L}'’]+)/gu,(m,s,w,o)=>o>0&&small.has(w)?s+w:s+w.charAt(0).toUpperCase()+w.slice(1))};
+ // Présentation des dates, des filiations et des unions.
  function ageLabel245(p){
   const age=ageInfo(p);
   if(!age||[p.birth,p.death].some(v=>['before','after'].includes(dateKind224(v))))return '';
@@ -3466,6 +3466,7 @@ function mf208Edge(x1,y1,x2,y2){const mid=y2-15,dx=x2-x1,r=Math.min(9,Math.abs(d
  const box=document.createElement('dialog');box.id='inbox230';box.setAttribute('aria-labelledby','inbox230title');document.body.append(box);
  box.addEventListener('close',()=>box.replaceChildren());
  async function api(path,opt={}){const t=typeof cloudToken230==='function'?cloudToken230():null;if(!t)throw new Error('session');const r=await fetch(SB+'/rest/v1/'+path,{...opt,headers:{apikey:KEY,Authorization:'Bearer '+t,'Content-Type':'application/json',...(opt.headers||{})}});if(!r.ok)throw new Error(String(r.status));return r.status===204?null:r.json()}
+ // Documents de la messagerie privée.
  async function removeAttachments247(row){
   const paths=[...new Set((row.files||[]).map(x=>x.path))];
   if(!paths.length)return;
