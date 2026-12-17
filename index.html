@@ -1,4 +1,4 @@
-<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Racines &amp; Héritage</title><meta name="description" content="Explorez les familles de Savoie, de la Maurienne à Chambéry, à travers les générations."><meta name="racines-version" content="247"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; connect-src 'self' https://fyotpwtgmwdjptrssqcl.supabase.co; object-src 'none'; base-uri 'none'; form-action 'self'; frame-src 'none'; media-src 'self' data: blob:; worker-src 'none'"><style id="racines-css">
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Racines &amp; Héritage</title><meta name="description" content="Explorez les familles de Savoie, de la Maurienne à Chambéry, à travers les générations."><meta name="racines-version" content="248"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; connect-src 'self' https://fyotpwtgmwdjptrssqcl.supabase.co; object-src 'none'; base-uri 'none'; form-action 'self'; frame-src 'none'; media-src 'self' data: blob:; worker-src 'none'"><style id="racines-css">
 /* ── dialog211guard ── */
 dialog:not([open]){display:none!important;visibility:hidden!important}#personal68:not([open]){display:none!important;visibility:hidden!important}#personal68[open]{visibility:visible}
 /* ── bloc ── */
@@ -1566,7 +1566,7 @@ function dedupeCouples143(nodes,edges,unions,routeKeys=[]){
  return {nodes:nodes.filter(n=>!hidden.has(n)),unions:kept};
 }
 function mobileFamilyPanel(){if(mobileRoot!==root){mobileRoot=root;mobileFocus=root;mfOpen=new Set(['r','r0','r1']);mfSibs.clear();mfFamilies.clear();mfFamilies.add('r');mfPos=null}let rep=new Set([...implexPaths()].filter(([x,p])=>p.length>1).map(([x])=>x)),nodes=[],edges=[],unions=[],cursor=0;
-function walk(x,k,d,side,seen,role=''){
+function walk(x,k,d,side,seen,role='',incomingUnion248=null){
  let ps=parents(x),n={x,k,d,side,ps,role,cx:0},block={n,nodes:[n],width:1};nodes.push(n);
  if(seen.includes(x)||Math.abs(d)>20)return block;
  let next=[...seen,x];
@@ -1575,9 +1575,13 @@ function walk(x,k,d,side,seen,role=''){
  function attach(b,dx,dir=1,whole=false){let delta=dx;for(let v of b.nodes)for(let q of block.nodes)if(whole||v.d===q.d){if(dir>0)delta=Math.max(delta,q.cx+1-v.cx);else delta=Math.min(delta,q.cx-1-v.cx)}shift(b,delta);block.nodes.push(...b.nodes)}
  function pack(bs){let ns=[],right=0;for(let b of bs){let [lo,hi]=bounds(b.nodes);shift(b,right-lo);ns.push(...b.nodes);right+=hi-lo+1}return {nodes:ns,width:right}}
  if(mfFamilies.has(k)){let fi=0;for(let f of mergeFam241(x)){
+ // A spouse reached through an already displayed union must not redraw that same couple and children.
+ const reciprocal248=incomingUnion248&&f.parents.includes(incomingUnion248.anchor)&&f.parents.includes(x);
+ const routeNeeds248=blueRoute?.keys.some(key=>key.startsWith(k+'c'+f.id)||key.startsWith(k+'u'+f.id));
+ if(reciprocal248&&!routeNeeds248)continue;
  let anchor=n;
  if(fi++){anchor={...n,k:k+'uanchor'+f.id,role:'Autre union',cx:0};nodes.push(anchor);attach({nodes:[anchor]},bounds(block.nodes)[1]+1,1,true)}
- let partners=f.parents.filter(p=>p!==x&&get(p)).map((p,i)=>walk(p,k+'u'+f.id+i,d,side,next,'Conjoint(e)'));
+ let partners=f.parents.filter(p=>p!==x&&get(p)).map((p,i)=>walk(p,k+'u'+f.id+i,d,side,next,'Conjoint(e)',{anchor:x}));
  for(let p of partners)attach(p,bounds(block.nodes)[1]+1-bounds(p.nodes)[0],1,true);
  let children=[...new Set(f.children)].filter(p=>get(p)&&p!==x).map((p,i)=>walk(p,k+'c'+f.id+i,d-1,side,next,get(p)?.sex==='F'?'Fille':'Fils'));
  let cg=pack(children),all=[anchor,...partners.map(p=>p.n)],mid=all.reduce((a,p)=>a+p.cx,0)/all.length;
@@ -1619,7 +1623,7 @@ let voiceRoute=null;
 function voicePath(id){let q=[[voiceHome]],seen=new Set([voiceHome]);for(let i=0;i<q.length;i++){let p=q[i],x=p.at(-1);if(x===id)return p;for(let n of [...parents(x),...kids(x),...voicePartners(x)])if(!seen.has(n)){seen.add(n);q.push([...p,n])}}return null}
 function voiceRouteTree(){let ids=voiceRoute.ids;return `<div class="voice-route"><h2>Chemin bleu vers ${esc(name(ids.at(-1)))}</h2><p>${esc(voiceLink(ids.at(-1)))}</p><p>${ids.length-1} lien(s) familiaux · départ : toi, en bas</p><div class="voice-chain">${ids.slice().reverse().map((id,i,a)=>`<button class="voice-node" style="--delay:${(a.length-1-i)*180}ms" onclick="familyView('${jsAttr162(id)}')"><b>${esc(name(id))}</b><small>${lifeLabel(get(id))}</small><small class="directLabel">${directLabel(id)}</small></button>${i<a.length-1?`<div class="voice-edge" style="--delay:${(a.length-2-i)*180+90}ms"><span>${parents(a[i+1]).includes(id)?'Parent de la personne ci-dessous':voicePartners(id).includes(a[i+1])?'Conjoint(e) de la personne ci-dessous':'Enfant de la personne ci-dessous'}</span></div>`:''}`).join('')}</div><button onclick="voiceShow(voiceHome)">Revenir à mon arbre</button></div>`}
 let blueRoute=null;let focus55=false;
-function routeOpen(ids){mobileRoot=root;mobileFocus=root;mfOpen=new Set(['r','r0','r1']);mfSibs.clear();mfFamilies.clear();mfPos=null;let k='r',keys=[k];for(let i=1;i<ids.length;i++){let x=ids[i-1],z=ids[i],pi=parents(x).indexOf(z);if(pi>=0){mfOpen.add(k);k+=pi}else{let f=db.f.find(f=>f.parents.includes(x)&&(f.children.includes(z)||f.parents.includes(z)));if(!f)return null;mfFamilies.add(k);if(f.children.includes(z)){let cs=[...new Set(f.children)].filter(p=>get(p)&&p!==x);k+='c'+f.id+cs.indexOf(z)}else{k+='u'+f.id+f.parents.filter(p=>p!==x&&get(p)).indexOf(z)}}keys.push(k)}mfOpen.add(k);mfFamilies.add(k);return {ids,keys};}
+function routeOpen(ids){mobileRoot=root;mobileFocus=root;mfOpen=new Set(['r','r0','r1']);mfSibs.clear();mfFamilies.clear();mfPos=null;let k='r',keys=[k];for(let i=1;i<ids.length;i++){let x=ids[i-1],z=ids[i],pi=parents(x).indexOf(z);if(pi>=0){mfOpen.add(k);k+=pi}else{let f=mergeFam241(x).find(f=>f.parents.includes(x)&&(f.children.includes(z)||f.parents.includes(z)));if(!f)return null;mfFamilies.add(k);if(f.children.includes(z)){let cs=[...new Set(f.children)].filter(p=>get(p)&&p!==x);k+='c'+f.id+cs.indexOf(z)}else{k+='u'+f.id+f.parents.filter(p=>p!==x&&get(p)).indexOf(z)}}keys.push(k)}mfOpen.add(k);mfFamilies.add(k);return {ids,keys};}
 // V45 corrigée: chemins de filiation distincts, sans boucles.
 let routeChoices=[],routeChoiceIndex=0,routeLimited=false;
 function routeAncestors(start){let map=new Map(),stack=[[start]],count=0;while(stack.length){let p=stack.pop(),id=p.at(-1);if(++count>12000){routeLimited=true;break}if(!map.has(id))map.set(id,[]);map.get(id).push(p);let next=parents(id).filter(x=>!p.includes(x));if(p.length>=13){if(next.length)routeLimited=true;continue}for(let x of next)stack.push([...p,x]);}return map}
