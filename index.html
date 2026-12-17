@@ -1090,6 +1090,28 @@ body.full246:has(#main.mobileCompact .mfnew) #main.mobileCompact .mobileFamily{p
 body.full246 #main.mobileCompact .mobileFamily article:has(.mfnew){display:flex!important;flex-direction:column;min-height:0;flex:1}
 body.full246 #main.mobileCompact .mobileFamily .mfnew{height:auto!important;flex:1;min-height:0!important;max-height:none!important}
 body.full246:has(.mfnew){overflow:hidden}
+
+/* Mobile : privilégier la surface de l'arbre et les commandes tactiles. */
+@media(max-width:800px){
+ #main.mobileCompact .mobileFamily:has(.mfnew){overflow-y:auto;overscroll-behavior:contain}
+ #main.mobileCompact .mobileFamily:has(.mfnew)>.selected96{padding:5px 8px!important;margin-bottom:4px!important}
+ #main.mobileCompact .mobileFamily .selected96 h2{font-size:16px!important}
+ #main.mobileCompact .mobileFamily .selected96>small{font-size:10px}
+ #main.mobileCompact .mobileFamily .selected96>strong{font-size:12px;margin:2px 0!important}
+ #main.mobileCompact .mobileFamily .selected96actions{margin-top:3px!important}
+ #main.mobileCompact .mobileFamily .selected96back{min-height:32px!important;padding:2px 6px!important}
+ #main.mobileCompact .mobileFamily .path98{margin:0 0 4px!important}
+ #main.mobileCompact .mobileFamily .mfactions{margin:0 0 5px!important}
+ #main.mobileCompact .mobileFamily article:has(>.mfnew){flex:1 0 auto;min-height:calc(clamp(300px,52dvh,600px) + 60px);position:relative}
+ #main.mobileCompact .mobileFamily .mfnew{flex:1 0 auto;height:clamp(300px,52dvh,600px)!important;min-height:300px!important;touch-action:none!important}
+ #main.mobileCompact .mobileFamily article:has(>.mfnew)>.mfzoom{left:50%!important;right:auto!important;bottom:76px!important;transform:translateX(-50%);padding:0!important;opacity:1}
+ #main.mobileCompact .mobileFamily .mfzoom button{width:52px!important;height:48px!important;min-height:48px!important;font-size:23px!important;touch-action:manipulation}
+ #main.mobileCompact .mobileFamily .mobile131bar{margin:4px 0!important;padding-block:4px!important}
+ body.full246 #main.mobileCompact .mobileFamily{top:0!important;overflow:hidden;padding-bottom:max(8px,env(safe-area-inset-bottom))!important}
+ body.full246 #main.mobileCompact .mobileFamily>.selected96,body.full246 #main.mobileCompact .mobileFamily>.path98,body.full246 #main.mobileCompact .mobileFamily>.mfactions{display:none!important}
+ body.full246 #main.mobileCompact .mobileFamily article:has(>.mfnew){flex:1 1 0;min-height:0}
+ body.full246 #main.mobileCompact .mobileFamily .mfnew{flex:1 1 0;height:auto!important;min-height:0!important}
+}
 </style>
 <style>
 #more48 details.more110group{margin:0 0 10px}
