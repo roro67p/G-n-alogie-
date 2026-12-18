@@ -1,4 +1,4 @@
-<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Racines &amp; Héritage</title><meta name="description" content="Explorez les familles de Savoie, de la Maurienne à Chambéry, à travers les générations."><meta name="racines-version" content="253"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; connect-src 'self' https://fyotpwtgmwdjptrssqcl.supabase.co; object-src 'none'; base-uri 'none'; form-action 'self'; frame-src 'none'; media-src 'self' data: blob:; worker-src 'none'"><style id="racines-css">
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Racines &amp; Héritage</title><meta name="description" content="Explorez les familles de Savoie, de la Maurienne à Chambéry, à travers les générations."><meta name="racines-version" content="254"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; connect-src 'self' https://fyotpwtgmwdjptrssqcl.supabase.co; object-src 'none'; base-uri 'none'; form-action 'self'; frame-src 'none'; media-src 'self' data: blob:; worker-src 'none'"><style id="racines-css">
 /* ── dialog211guard ── */
 dialog:not([open]){display:none!important;visibility:hidden!important}#personal68:not([open]){display:none!important;visibility:hidden!important}#personal68[open]{visibility:visible}
 /* ── bloc ── */
@@ -1248,6 +1248,8 @@ function gedDate253(value){
 }
 function buildCurrentGed253(data){
  validate57(data);
+ // GEDCOM 5.5.1 limits cross-reference identifiers to 22 characters. Renumber only the exported copy.
+ const indRef254=new Map(data.p.map((p,i)=>[p.id,'@I'+(i+1)+'@'])),famRef254=new Map(data.f.map((f,i)=>[f.id,'@F'+(i+1)+'@']));
  const clean=v=>String(v??'').replace(/[\r\n\u0000-\u001f]/g,' ').replace(/@/g,'@@').trim(),byId=new Map(data.p.map(p=>[p.id,p]));
  const childFam=new Map(),parentFam=new Map(),marriages=marriage58(data.raw),originalNames=new Map(),explicitMarriage=new Set();let record='',fam='';
  for(const line of String(data.raw||'').split(/\r?\n/)){
@@ -1263,19 +1265,19 @@ function buildCurrentGed253(data){
  for(const p of data.p){
   const full=String(p.name||'').replace(/\s+/g,' ').trim(),old=originalNames.get(p.id),oldFull=String(old||'').replace(/\//g,' ').replace(/\s+/g,' ').trim();
   let label;if(old&&oldFull.toLowerCase()===full.toLowerCase())label=clean(old);else{const surname=full.includes(' ')?surnameOf224(p):'',given=surname?full.slice(0,full.length-surname.length).trim():full;label=clean(given).replace(/\//g,'')+(surname?' /'+clean(surname).replace(/\//g,'')+'/':'')}
-  lines.push('0 '+p.id+' INDI','1 NAME '+(label||'Inconnu'));
+  lines.push('0 '+indRef254.get(p.id)+' INDI','1 NAME '+(label||'Inconnu'));
   if(['M','F'].includes(p.sex))lines.push('1 SEX '+p.sex);
   event('BIRT',p.birth,p.place);event('DEAT',p.death,p.deathplace,p.dead===true);
   if(clean(p.job))lines.push('1 OCCU '+clean(p.job));note(p.sourceNotes);
-  for(const id of childFam.get(p.id)||[])lines.push('1 FAMC '+id);
-  for(const id of parentFam.get(p.id)||[])lines.push('1 FAMS '+id);
+  for(const id of childFam.get(p.id)||[])lines.push('1 FAMC '+famRef254.get(id));
+  for(const id of parentFam.get(p.id)||[])lines.push('1 FAMS '+famRef254.get(id));
  }
  for(const f of fs){
-  lines.push('0 '+f.id+' FAM');
+  lines.push('0 '+famRef254.get(f.id)+' FAM');
   let husband=f.parents.find(id=>byId.get(id)?.sex==='M'),wife=f.parents.find(id=>byId.get(id)?.sex==='F');
   for(const id of f.parents){if(id===husband||id===wife)continue;if(!husband)husband=id;else if(!wife)wife=id;}
-  if(husband)lines.push('1 HUSB '+husband);if(wife)lines.push('1 WIFE '+wife);
-  for(const id of f.children)lines.push('1 CHIL '+id);
+  if(husband)lines.push('1 HUSB '+indRef254.get(husband));if(wife)lines.push('1 WIFE '+indRef254.get(wife));
+  for(const id of f.children)lines.push('1 CHIL '+indRef254.get(id));
   const date=data.marriages?.[f.id]||marriages.get(f.id);event('MARR',date,f.marriageplace,explicitMarriage.has(f.id));
  }
  lines.push('0 TRLR');return lines.join('\r\n')+'\r\n';
