@@ -1,4 +1,4 @@
-<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Racines &amp; Héritage</title><meta name="description" content="Explorez les familles de Savoie, de la Maurienne à Chambéry, à travers les générations."><meta name="racines-version" content="248"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; connect-src 'self' https://fyotpwtgmwdjptrssqcl.supabase.co; object-src 'none'; base-uri 'none'; form-action 'self'; frame-src 'none'; media-src 'self' data: blob:; worker-src 'none'"><style id="racines-css">
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Racines &amp; Héritage</title><meta name="description" content="Explorez les familles de Savoie, de la Maurienne à Chambéry, à travers les générations."><meta name="racines-version" content="249"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; connect-src 'self' https://fyotpwtgmwdjptrssqcl.supabase.co; object-src 'none'; base-uri 'none'; form-action 'self'; frame-src 'none'; media-src 'self' data: blob:; worker-src 'none'"><style id="racines-css">
 /* ── dialog211guard ── */
 dialog:not([open]){display:none!important;visibility:hidden!important}#personal68:not([open]){display:none!important;visibility:hidden!important}#personal68[open]{visibility:visible}
 /* ── bloc ── */
@@ -3694,6 +3694,43 @@ function mf208Edge(x1,y1,x2,y2){const mid=y2-15,dx=x2-x1,r=Math.min(9,Math.abs(d
  window.bar233=bar233;
  const r0=render;render=function(){const o=r0.apply(this,arguments);try{bar233();if(!document.querySelector(".mfnew")){document.body.classList.remove("full246");if(view!=="Arbre")auto246=true}}catch(e){}return o};
  try{bar233()}catch(e){}
+})();
+</script>
+<script id="home249-counters">
+(function(){
+ const selector='.h230stats .h230statsin';
+ const duration=1500;
+ const format=new Intl.NumberFormat('fr-FR');
+ const reduced=window.matchMedia('(prefers-reduced-motion: reduce)');
+ let section=null,frame=0,started=null,finished=false;
+ function counters(){
+  const next=document.querySelector(selector);
+  if(next===section)return;
+  section=next;
+  if(frame){cancelAnimationFrame(frame);frame=0}
+  if(!next){if(started!==null)finished=true;return}
+  if(finished||reduced.matches){finished=true;return}
+  const items=Array.from(next.querySelectorAll('div > strong')).map(el=>{
+   const original=el.textContent;
+   return {el,original,target:Number(original.replace(/\s/g,'')),year:el.nextElementSibling?.textContent==='naissance la plus ancienne'};
+  }).filter(item=>Number.isSafeInteger(item.target)&&item.target>=0);
+  if(!items.length)return;
+  if(started===null)started=performance.now();
+  function draw(now){
+   const progress=Math.min(1,Math.max(0,(now-started)/duration));
+   const eased=1-Math.pow(1-progress,3);
+   for(const {el,original,target,year} of items){
+    const value=Math.round(target*eased);
+    el.textContent=progress===1?original:(year?String(value):format.format(value));
+   }
+   if(progress<1&&!reduced.matches){frame=requestAnimationFrame(draw)}
+   else{for(const {el,original} of items)el.textContent=original;finished=true;frame=0}
+  }
+  draw(performance.now());
+ }
+ const previous=render;
+ render=function(){const result=previous.apply(this,arguments);counters();return result};
+ counters();
 })();
 </script>
 </body></html>
