@@ -3001,7 +3001,7 @@ function people190Page(){
   const head=el('div',null,list);head.className='p190row p190header';for(const t of ['Personne','Naissance','Actions'])el('span',t,head);
   for(const r of result.slice(st.page*size,(st.page+1)*size)){
    const p=r.p,row=el('div',null,list);row.className='p190row';
-   const identity=el('div',null,row);action(identity,String(p.name||'Sans nom'),()=>adminAction69('edit',p.id)).className='p255name';if(p.death||p.dead)el('small',p.death?'Décès : '+p.death:'Décès déclaré',identity);
+   const identity=el('div',null,row);action(identity,String(p.name||'Sans nom'),()=>familyView(p.id)).className='p255name';if(p.death||p.dead)el('small',p.death?'Décès : '+p.death:'Décès déclaré',identity);
    const birth=el('div',null,row);el('span',p.birth||'Date inconnue',birth);el('small',p.place||'Lieu inconnu',birth);
    const status=el('div',null,identity);status.className='p255status';if(r.missing.length){const m=el('small',r.missing.length+' à compléter',status);m.title=r.missing.join(', ')}
    const stamp=st.mode==='added'?r.add:st.mode==='edited'?r.edit:Math.max(r.add,r.edit);if(stamp)el('small',((st.mode==='added'||(st.mode!=='edited'&&r.add>r.edit))?'Ajout : ':'Modification : ')+new Date(stamp).toLocaleDateString('fr-FR'),status);
@@ -3899,4 +3899,45 @@ function mf208Edge(x1,y1,x2,y2){const mid=y2-15,dx=x2-x1,r=Math.min(9,Math.abs(d
  personal.addEventListener('close',()=>{if(!unlocked68){clear();more.open=false}});
 })();
 </script>
-<style>#main .mfnode .treeEditPrivate{position:absolute;right:5px;bottom:5px;z-index:3;width:25px;height:25px;min-height:0;padding:0!important;border-radius:7px;background:#e8eff9;color:#16365e;font-size:17px;line-height:1;box-shadow:none}html:not(.edit68) .treeEditPrivate{display:none!important}</style></body></html>
+<style>#main .mfnode .treeEditPrivate{position:absolute;right:5px;bottom:5px;z-index:3;width:25px;height:25px;min-height:0;padding:0!important;border-radius:7px;background:#e8eff9;color:#16365e;font-size:17px;line-height:1;box-shadow:none}html:not(.edit68) .treeEditPrivate{display:none!important}</style><style>
+#dlg:has(.familyPrivateNew){width:min(920px,94vw);max-width:94vw;box-sizing:border-box}
+.familyPrivateNew .fpHead{background:#23496d;color:white;padding:16px;border-radius:12px;position:relative}
+.familyPrivateNew .fpHead h2,.familyPrivateNew .fpHead p{color:white;margin:8px 0}
+.familyPrivateNew .fpClose{float:right;background:white;color:#23496d}
+.familyPrivateNew .fpGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:12px}
+.familyPrivateNew .fpGroup{border:1px solid #d1deeb;border-radius:12px;padding:12px;background:#f4f8fc;min-width:0}
+.familyPrivateNew .fpGroup h3{margin:0 0 10px;color:#23496d}
+.familyPrivateNew .fpRow{display:flex;align-items:center;gap:6px;border-bottom:1px solid #dce5ef;padding:5px 0}
+.familyPrivateNew .fpName{flex:1;text-align:left;background:transparent;color:#23496d;box-shadow:none;border:0;white-space:normal;min-width:0;overflow-wrap:anywhere}
+.familyPrivateNew .fpName small{display:block;font-weight:400}
+.familyPrivateNew .fpEdit,.familyPrivateNew .fpAdd{background:white;color:#23496d;border:1px solid #cbd9e8;box-shadow:none}
+.familyPrivateNew .fpBar{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.familyPrivateNew .fpEmpty{color:#64748b;font-size:13px}
+@media(max-width:600px){.familyPrivateNew .fpGrid{grid-template-columns:1fr;gap:8px}.familyPrivateNew .fpHead{padding:12px}.familyPrivateNew .fpGroup{padding:10px}}
+</style><script>
+(function(){
+ const publicFamily=familyView;
+ const dlg=document.getElementById('dlg');
+ function add(id,kind){if(!unlocked68)return;quickAdd(id,{kind,mode:'new'});const field=dlg.querySelector('#quick select[name=kind]');if(field&&field.value!==kind){field.value=kind;field.dispatchEvent(new Event('change'));}}
+ familyView=function(id){
+ if(!unlocked68)return publicFamily.apply(this,arguments);
+ const p=get(id);if(!p)return;
+ dlg.replaceChildren();
+ const el=(tag,t,host,cls)=>{const e=document.createElement(tag);if(t!=null)e.textContent=t;if(cls)e.className=cls;host.append(e);return e};
+ const button=(host,t,fn,cls)=>{const b=el('button',t,host,cls);b.type='button';b.onclick=()=>{if(unlocked68)fn()};return b};
+ const wrap=el('div',null,dlg,'familyPrivateNew');
+ const head=el('header',null,wrap,'fpHead');el('small','FICHE FAMILIALE',head);button(head,'Fermer ×',()=>dlg.close(),'fpClose');
+ el('h2',personName67(p.name),head);el('p',[p.birth?'Naissance : '+frenchDate(p.birth):'',p.place,p.death?'Décès : '+frenchDate(p.death):''].filter(Boolean).join(' · ')||'Dates non renseignées',head);
+ const bar=el('div',null,head,'fpBar');button(bar,'Modifier',()=>edit(id));button(bar,'Voir l’arbre',()=>{dlg.close();const personal=document.getElementById('personal68');if(personal.open)people255Tree(id);else focusFamily54(id)});
+ const grid=el('div',null,wrap,'fpGrid');
+ const unique=xs=>[...new Set(xs)].filter(x=>x!==id&&get(x));
+ const ps=unique(parents(id)), partners=unique((index86().familiesByParent.get(id)||[]).flatMap(f=>f.parents)), children=unique(kids(id)), sibs=unique([...(index86().familiesByChild.get(id)||[]).flatMap(f=>f.children),...ps.flatMap(kids)]);
+ function group(title,ids,actions,cls){const box=el('section',null,grid,'fpGroup '+cls);el('h3',title+' · '+ids.length,box);if(!ids.length)el('p','Non renseigné',box,'fpEmpty');for(const x of ids){const q=get(x),row=el('div',null,box,'fpRow');const link=button(row,personName67(q.name),()=>familyView(x),'fpName');el('small',lifeText70(q,false),link);button(row,'✎',()=>edit(x),'fpEdit').setAttribute('aria-label','Modifier '+q.name)}const tools=el('div',null,box,'fpBar');for(const [label,kind] of actions)button(tools,label,()=>add(id,kind),'fpAdd');}
+ group('Parents',ps,[...(!ps.some(x=>get(x).sex==='M')?[['+ Père','father']]:[]),...(!ps.some(x=>get(x).sex==='F')?[['+ Mère','mother']]:[])],'fpParents');
+ group('Conjoints',partners,[['+ Époux','husband'],['+ Épouse','wife']],'fpPartners');
+ group('Enfants',children,[['+ Fils','son'],['+ Fille','daughter']],'fpChildren');
+ group('Frères et sœurs',sibs,[['+ Frère','brother'],['+ Sœur','sister']],'fpSiblings');
+ if(!dlg.open)dlg.showModal();
+ };
+})();
+</script></body></html>
