@@ -1,4 +1,4 @@
-<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Racines &amp; Héritage</title><meta name="description" content="Explorez les familles de Savoie, de la Maurienne à Chambéry, à travers les générations."><meta name="racines-version" content="260"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; connect-src 'self' https://fyotpwtgmwdjptrssqcl.supabase.co; object-src 'none'; base-uri 'none'; form-action 'self'; frame-src 'none'; media-src 'self' data: blob:; worker-src 'none'"><style id="racines-css">
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Racines &amp; Héritage</title><meta name="description" content="Explorez les familles de Savoie, de la Maurienne à Chambéry, à travers les générations."><meta name="racines-version" content="261"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; connect-src 'self' https://fyotpwtgmwdjptrssqcl.supabase.co; object-src 'none'; base-uri 'none'; form-action 'self'; frame-src 'none'; media-src 'self' data: blob:; worker-src 'none'"><style id="racines-css">
 /* ── dialog211guard ── */
 dialog:not([open]){display:none!important;visibility:hidden!important}#personal68:not([open]){display:none!important;visibility:hidden!important}#personal68[open]{visibility:visible}
 /* ── bloc ── */
@@ -1231,10 +1231,10 @@ input[type=range]{accent-color:var(--vif)!important}
 .h230 .h230chips button:hover{text-decoration-color:#fff!important}
 .edRose{position:relative!important;justify-self:center!important;width:min(100%,calc(100dvh - 190px),760px)!important;min-width:0!important;aspect-ratio:1!important;margin:0!important}
 .edRose svg{display:block!important;width:100%!important;height:100%!important;overflow:visible!important}
-.edRose .a{fill:none!important;stroke:#6f95f5!important;cursor:pointer!important;transition:stroke .2s!important}
+.edRose .a{fill:none!important;stroke:#6f95f5!important;cursor:pointer!important;transition:stroke .9s ease-out!important}
 .edRose .a.m{stroke:var(--garancen)!important}
 .edRose .o{fill:none!important;stroke:var(--filetn)!important}
-.edRose .a:hover,.edRose .a.on{stroke:#fff!important}
+.edRose .a:hover,.edRose .a.on{stroke:#fff!important;transition:none!important}
 .edRose .edCoeur{position:absolute!important;inset:34%!important;display:grid!important;place-content:center!important;text-align:center!important;pointer-events:none!important;gap:4px!important}
 .edRose .edCoeur strong{font:400 clamp(17px,1.65vw,25px)/1.08 var(--serif)!important;color:#fff!important;letter-spacing:-.01em!important}
 .edRose .edCoeur span{font-size:13px!important;line-height:1.3!important;color:var(--ciel)!important}
@@ -4762,6 +4762,39 @@ function mf208Edge(x1,y1,x2,y2){const mid=y2-15,dx=x2-x1,r=Math.min(9,Math.abs(d
  function couple(id){const ps=parents(id).map(get).filter(Boolean),a=ps.find(p=>p.sex==='M'),b=ps.find(p=>p.sex==='F'),r=ps.filter(p=>p!==a&&p!==b);return [a||r.shift(),b||r.shift()]}
  const nom=p=>personName67(p.name).replace(/\p{Lu}{2,}/gu,m=>m[0]+m.slice(1).toLowerCase());
  const vie=p=>{if(!unlocked68&&!publicHistorical183(p))return '';const b=y(p.birth),d=y(p.death);return b||d?`${b||'?'} – ${d||(p.dead?'?':'')}`:''};
+ /* Rose sonore : survoler un ancêtre joue sa note. Grave = ancien, aigu = récent ; harpe côté paternel, flûte côté maternel. */
+ let sonsRose=true;try{sonsRose=localStorage.getItem('racines-sons')!=='0'}catch(e){}
+ const choixSons=v=>{sonsRose=v;try{localStorage.setItem('racines-sons',v?'1':'0')}catch(e){}document.dispatchEvent(new Event('edsons'))};
+ let instr=null;
+ function instruments(){
+  if(instr)return instr;const A=window.AudioContext||window.webkitAudioContext;if(!A)return null;
+  const c=new A(),som=c.createDynamicsCompressor(),bus=c.createGain(),salle=c.createConvolver(),eau=c.createGain(),cordes={};
+  som.threshold.value=-20;som.ratio.value=6;bus.gain.value=.7;eau.gain.value=.35;bus.connect(som);bus.connect(salle);salle.connect(eau);eau.connect(som);som.connect(c.destination);
+  const n=c.sampleRate*2|0,b=c.createBuffer(2,n,c.sampleRate);for(let k=0;k<2;k++){const d=b.getChannelData(k);for(let i=0;i<n;i++)d[i]=(Math.random()*2-1)*(1-i/n)**3}salle.buffer=b;
+  const cote=v=>{const p=c.createStereoPanner?c.createStereoPanner():c.createGain();if(p.pan)p.pan.value=v;p.connect(bus);return p},gauche=cote(-.35),droite=cote(.35);
+  const corde=hz=>{const k=Math.round(hz*10);if(cordes[k])return cordes[k];const N=Math.max(2,Math.round(c.sampleRate/hz)),l=c.sampleRate*2|0,q=c.createBuffer(1,l,c.sampleRate),d=q.getChannelData(0);let g=1234567;
+   for(let i=0;i<N;i++){g=(Math.imul(g,1103515245)+12345)&0x7fffffff;d[i]=g/0x3fffffff-1}for(let r=0;r<3;r++)for(let i=1;i<N;i++)d[i]=(d[i]+d[i-1])/2;
+   for(let i=N;i<l;i++)d[i]=.9965*.5*(d[i-N]+d[i-N+(i>N?-1:0)]);for(let i=0;i<l;i++)d[i]*=Math.min(1,(l-i)/(c.sampleRate*.3));return cordes[k]=q};
+  let veille=0;
+  return instr={c,joue(hz,flute){
+   clearTimeout(veille);veille=setTimeout(()=>c.suspend(),6000);if(c.state!=='running')c.resume();
+   const t=c.currentTime+.005,g=c.createGain();
+   if(!flute){const s=c.createBufferSource();s.buffer=corde(hz);g.gain.value=.5;s.connect(g);g.connect(gauche);s.onended=()=>g.disconnect();s.start(t);return}
+   g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.13,t+.035);g.gain.setTargetAtTime(0,t+.2,.2);g.connect(droite);
+   [[1,1],[2,.22],[3,.07]].forEach(([m,k],i)=>{const o=c.createOscillator(),h=c.createGain();o.frequency.value=hz*m;h.gain.value=k;o.connect(h);h.connect(g);if(!i)o.onended=()=>g.disconnect();o.start(t);o.stop(t+1.6)})}};
+ }
+ function notesRose(svg){
+  const L=[...svg.querySelectorAll('.a')].map(e=>{const p=get(e.dataset.id);return{e,p,g:+e.dataset.g,a:p&&publicHistorical183(p)?+y(p.birth)||0:0}}),med=[],gamme=[0,2,4,7,9];
+  for(let g=1;g<=10;g++){const a=L.filter(x=>x.g===g&&x.a).map(x=>x.a).sort((a,b)=>a-b);med[g]=a.length?a[a.length>>1]:(med[g-1]||1990)-30}
+  const t=L.map(x=>x.a||med[x.g]),mn=Math.min(...t),mx=Math.max(...t,mn+1),notes=new Map;
+  L.forEach((x,i)=>{let h=7;for(const q of String(surnameOf224(x.p)||'').toUpperCase())h=(h*31+q.codePointAt(0))>>>0;
+   const m=x.e.classList.contains('m'),d=Math.round((t[i]-mn)/(mx-mn)*(m?8:11))+h%3;notes.set(x.e,{m,hz:(m?293.66:146.83)*2**((12*Math.floor(d/5)+gamme[d%5])/12)})});
+  let der=0;
+  return a=>{const n=notes.get(a),h=performance.now();if(!n||!sonsRose||h-der<40||navigator.userActivation&&!navigator.userActivation.hasBeenActive)return;der=h;try{instruments()?.joue(n.hz,n.m)}catch(e){}};
+ }
+ /* Les navigateurs n'autorisent le son qu'après un premier geste sur la page. */
+ for(const g of ['pointerup','keydown'])document.addEventListener(g,()=>{if(sonsRose&&!instr&&main.querySelector('.edRose')&&!document.getElementById('edIntro'))try{instruments()?.c.resume()}catch(e){}});
+
  function rose(){
   const depart=get(voiceHome);if(!depart)return null;
   const G=10,C=300,R0=104,pas=20,arcs=[],xy=(r,a)=>`${(C+r*Math.cos(a)).toFixed(2)} ${(C+r*Math.sin(a)).toFixed(2)}`;
@@ -4775,11 +4808,12 @@ function mf208Edge(x1,y1,x2,y2){const mid=y2-15,dx=x2-x1,r=Math.min(9,Math.abs(d
   }
   if(!arcs.length)return null;
   const f=document.createElement('figure');f.className='edRose';
-  f.innerHTML=`<svg viewBox="0 0 600 600" role="img" aria-label="Rose des ancêtres : ${arcs.length} ancêtres connus de ${esc(nom(depart))}, disposés par génération.">${anneaux}${arcs.join('')}</svg><div class="edCoeur"><strong></strong><span></span></div><figcaption>Chaque arc est un ancêtre retrouvé. Chaque vide, un ancêtre à chercher.</figcaption>`;
+  f.innerHTML=`<svg viewBox="0 0 600 600" role="img" aria-label="Rose des ancêtres : ${arcs.length} ancêtres connus de ${esc(nom(depart))}, disposés par génération.">${anneaux}${arcs.join('')}</svg><div class="edCoeur"><strong></strong><span></span></div><figcaption>Chaque arc est un ancêtre retrouvé, avec sa note. Chaque vide, un ancêtre à chercher.</figcaption>`;
   const t=f.querySelector('strong'),d=f.querySelector('.edCoeur span');
   const repos=()=>{t.textContent=nom(depart);d.textContent=arcs.length+' ancêtres placés'};repos();
   const montre=e=>{const a=e.target.closest('.a');if(!a)return repos();const p=get(a.dataset.id);if(!p)return;t.textContent=nom(p);d.textContent=[vie(p),a.dataset.g+(a.dataset.g==='1'?'ʳᵉ':'ᵉ')+' génération'].filter(Boolean).join(' · ')};
-  const s=f.querySelector('svg');s.addEventListener('pointerover',montre);s.addEventListener('pointerleave',repos);
+  const s=f.querySelector('svg');let note=null;const sonne=e=>{const a=e.target.closest('.a');if(a)(note??=notesRose(s))(a)};
+  s.addEventListener('pointerover',montre);s.addEventListener('pointerover',e=>{if(e.pointerType!=='touch')sonne(e)});s.addEventListener('click',e=>{if(e.pointerType==='touch')sonne(e)});s.addEventListener('pointerleave',repos);
   s.addEventListener('click',e=>{const a=e.target.closest('.a');if(a&&get(a.dataset.id))fiche230(a.dataset.id)});
   return f;
  }
@@ -4936,10 +4970,12 @@ function mf208Edge(x1,y1,x2,y2){const mid=y2-15,dx=x2-x1,r=Math.min(9,Math.abs(d
    if(doyen){but=an0(doyen);leg.textContent=`${nom(doyen)}, la plus ancienne naissance connue\n${db.p.length} personnes, ${db.f.length} familles`}
    son?.accord();await pause(1900);sortir(false);
   }
-  $1('.edAvec').onclick=()=>jouer(true);$1('.edSans').onclick=()=>jouer(false);$1('.edPasser').onclick=()=>sortir(true);
-  muet.onclick=()=>{muet.textContent=son?.bascule()?'Remettre le son':'Couper le son'};
+  $1('.edAvec').onclick=()=>{choixSons(true);jouer(true)};$1('.edSans').onclick=()=>{choixSons(false);jouer(false)};$1('.edPasser').onclick=()=>sortir(true);
+  muet.onclick=()=>{const m=son?.bascule();muet.textContent=m?'Remettre le son':'Couper le son';choixSons(!m)};
   d.addEventListener('cancel',e=>{e.preventDefault();sortir(true)});
  }
+ {const e=menu.querySelector('[onclick*="help85dialog"]').cloneNode(true),dit=()=>{e.querySelector('strong').textContent=sonsRose?'Couper les notes':'Remettre les notes';e.querySelector('small').textContent=sonsRose?'La rose sonne au passage de la souris':'La rose est silencieuse'};
+  e.removeAttribute('onclick');e.addEventListener('click',()=>choixSons(!sonsRose));document.addEventListener('edsons',dit);dit();aide.after(e)}
  if(!calm.matches){
   const revoir=menu.querySelector('[onclick*="help85dialog"]').cloneNode(true);revoir.removeAttribute('onclick');revoir.querySelector('strong').textContent='Revoir l’introduction';revoir.querySelector('small').textContent='Remonter le temps en images';
   revoir.addEventListener('click',()=>{menu.close();go('Accueil');intro()});aide.after(revoir);
